@@ -38,9 +38,56 @@ function searchCourses() {
         }
     });
 
+    // Hide category sections with no matching course and update their counts
+    document.querySelectorAll(".category-section").forEach(section => {
+        const shown = Array.from(section.querySelectorAll(".course-card"))
+            .filter(card => card.style.display !== "none").length;
+        section.style.display = shown ? "" : "none";
+        section.querySelector(".category-count").textContent =
+            shown + (shown === 1 ? " course" : " courses");
+    });
+
     document.getElementById("noCourses").style.display =
         visibleCount === 0 ? "block" : "none";
 }
+
+// Group course cards into category sections
+const COURSE_CATEGORIES = [
+    { id: "programming", icon: "💻", title: "Programming", text: "Learn core languages and problem solving." },
+    { id: "web", icon: "🌐", title: "Web Development", text: "Build websites and web apps." },
+    { id: "ai", icon: "🤖", title: "AI & Machine Learning", text: "Explore models and intelligent systems." },
+    { id: "data", icon: "📊", title: "Data Science", text: "Analyse data and find insights." },
+    { id: "design", icon: "🎨", title: "UI/UX Design", text: "Design interfaces people enjoy using." }
+];
+
+function groupCoursesByCategory() {
+    const container = document.getElementById("coursesGrid");
+    if (!container) return;
+
+    const cards = Array.from(container.querySelectorAll(".course-card"));
+
+    COURSE_CATEGORIES.forEach(cat => {
+        const items = cards.filter(card => card.dataset.category === cat.id);
+        if (!items.length) return;
+
+        const section = document.createElement("section");
+        section.className = "category-section";
+        section.id = "category-" + cat.id;
+        section.innerHTML =
+            '<div class="category-section-head">' +
+                '<div><h3>' + cat.icon + ' ' + cat.title + '</h3><p>' + cat.text + '</p></div>' +
+                '<span class="category-count"></span>' +
+            '</div><div class="courses-grid"></div>';
+
+        const grid = section.querySelector(".courses-grid");
+        items.forEach(card => grid.appendChild(card));
+        container.appendChild(section);
+    });
+
+    searchCourses();
+}
+
+document.addEventListener("DOMContentLoaded", groupCoursesByCategory);
 
 // Search while typing
 document.addEventListener("DOMContentLoaded", function () {
@@ -182,7 +229,7 @@ const courseData = {
 
     uiux: {
         title: "UI/UX Design Basics",
-        category: "WEB DEVELOPMENT",
+        category: "UI/UX DESIGN",
         description: "Discover user interface and user experience principles to design simple, attractive and user-friendly digital products.",
         level: "Beginner",
         duration: "4 Weeks",

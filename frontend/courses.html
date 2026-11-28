@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkillBridge | Explore Courses</title>
     <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
 </head>
 <body>
 
@@ -55,10 +56,11 @@
             <button class="filter-btn" onclick="filterCourses('web', this)">Web Development</button>
             <button class="filter-btn" onclick="filterCourses('ai', this)">AI & ML</button>
             <button class="filter-btn" onclick="filterCourses('data', this)">Data Science</button>
+            <button class="filter-btn" onclick="filterCourses('design', this)">UI/UX Design</button>
         </div>
 
         <!-- Courses Grid -->
-        <div class="courses-grid" id="coursesGrid">
+        <div class="category-list" id="coursesGrid">
 
             <div class="course-card" data-category="programming">
                 <div class="course-image python-image">
@@ -145,13 +147,13 @@
                 </div>
             </div>
 
-            <div class="course-card" data-category="web">
+            <div class="course-card" data-category="design">
                 <div class="course-image design-image">
                     <span class="course-badge">Beginner</span>
                     <div class="course-emoji">🎨</div>
                 </div>
                 <div class="course-info">
-                    <span class="course-category">WEB DEVELOPMENT</span>
+                    <span class="course-category">UI/UX DESIGN</span>
                     <h3>UI/UX Design Basics</h3>
                     <p>Learn user-friendly design, layouts and prototyping.</p>
                     <div class="course-meta">
