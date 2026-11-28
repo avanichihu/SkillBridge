@@ -39,8 +39,22 @@ No `npm install` is needed because the backend has no dependencies. To use anoth
 | GET, PUT | /api/profile | Student profile |
 | GET, POST | /api/enrollments | Enrolled courses |
 | DELETE | /api/enrollments/:courseId | Remove an enrollment |
+| GET | /api/interview/questions/:courseId | Start an interview session |
+| POST | /api/interview/submit | Submit answers and warnings |
+| GET | /api/interview/status/:courseId | Interview result |
 
 Profile and enrollments are saved in `backend/data/db.json`.
+
+## AI proctored interview
+
+When a course reaches 100%, the dashboard shows **Take AI Interview**. The certificate unlocks only after the interview is passed.
+
+- Camera and microphone turn on; questions are spoken and answers are captured by speech-to-text (Chrome or Edge recommended).
+- Proctoring: tab switch, window blur, leaving full screen, copy/paste, camera turned off, and (in Chrome with face detection) no face or more than one face. Three warnings end the interview.
+- Video is not recorded or uploaded. Only answer text and the warning count reach the server.
+- Pass mark: 60% and at least 4 of 5 questions answered. The result is saved in `backend/data/db.json` and checked by `/api/interview/status/:courseId`.
+- For AI-generated questions and grading, set `ANTHROPIC_API_KEY` before `npm start` (optional `INTERVIEW_MODEL`). Without it, a built-in question set and keyword scorer are used.
+- Camera and microphone need `http://localhost` or HTTPS.
 
 ## Current status
 

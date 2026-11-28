@@ -1,0 +1,17 @@
+/* AI interview page */
+.iv-rules { margin: 14px 0 18px 22px; line-height: 1.7; }
+.iv-consent { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-weight: 600; }
+.iv-msg { color: #c0392b; font-weight: 600; margin: 10px 0; min-height: 20px; }
+.iv-video { width: 100%; max-width: 420px; border-radius: 14px; background: #202344; display: block; margin: 12px 0; transform: scaleX(-1); }
+.iv-video.small { max-width: 100%; margin-top: 0; }
+.iv-meter { height: 12px; background: #eceaff; border-radius: 8px; overflow: hidden; max-width: 420px; }
+#ivMeterFill { height: 100%; width: 0; background: #6c63ff; transition: width 0.1s; }
+.iv-live-grid { display: grid; grid-template-columns: 1fr 240px; gap: 28px; margin-top: 18px; }
+.iv-label { margin-top: 16px; font-weight: 600; }
+#ivMicState { font-weight: 400; color: #6c63ff; }
+#ivAnswer { width: 100%; margin: 8px 0; padding: 12px; border: 1px solid #d8d6ee; border-radius: 10px; font: inherit; resize: vertical; }
+.iv-chip { background: #f1efff; color: #4a40c9; padding: 8px 12px; border-radius: 10px; font-size: 14px; margin: 8px 0; }
+.iv-chip.bad { background: #fdecea; color: #c0392b; }
+.iv-alert { color: #c0392b; font-weight: 700; margin-top: 14px; min-height: 22px; }
+.iv-link { display: inline-block; text-decoration: none; }
+@media (max-width: 760px) { .iv-live-grid { grid-template-columns: 1fr; } }

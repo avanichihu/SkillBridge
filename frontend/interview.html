@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | AI Interview</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="interview.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Skill<span>Bridge</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="dashboard.html">My Learning</a></li>
+        </ul>
+        <a href="dashboard.html" class="login-btn">Dashboard</a>
+    </nav>
+</header>
+
+<section class="quiz-header">
+    <a href="dashboard.html" class="back-link">← Back to My Learning</a>
+    <h1>AI Interview</h1>
+    <p id="interviewCourse">Finish your course with a short proctored interview to earn your certificate.</p>
+</section>
+
+<main class="quiz-page">
+<div class="quiz-card" id="interviewCard">
+
+    <!-- 1. Rules and consent -->
+    <div id="ivIntro">
+        <h2>Before you begin</h2>
+        <ul class="iv-rules">
+            <li>You will answer 5 spoken questions, up to 90 seconds each.</li>
+            <li>Your camera and microphone stay on for the whole interview.</li>
+            <li>The interview runs in full screen. Switching tabs, leaving full screen, covering the camera or a second face on camera counts as a warning.</li>
+            <li>After 3 warnings the interview stops and you can try again later.</li>
+            <li>Video is not recorded or uploaded. Only your answer text and the number of warnings are sent to the server.</li>
+        </ul>
+        <label class="iv-consent"><input type="checkbox" id="ivConsent"> I agree to camera and microphone use and to monitoring during the interview.</label>
+        <p id="ivIntroMsg" class="iv-msg"></p>
+        <button class="quiz-primary-btn" id="ivCheckBtn" onclick="ivCheckDevices()" disabled>Check camera and microphone</button>
+    </div>
+
+    <!-- 2. Device check -->
+    <div id="ivCheck" style="display:none;">
+        <h2>Check your setup</h2>
+        <video id="ivPreview" class="iv-video" autoplay muted playsinline></video>
+        <p>Say something. The bar should move.</p>
+        <div class="iv-meter"><div id="ivMeterFill"></div></div>
+        <p id="ivCheckMsg" class="iv-msg"></p>
+        <button class="quiz-primary-btn" id="ivStartBtn" onclick="ivStart()">Start interview</button>
+    </div>
+
+    <!-- 3. Interview -->
+    <div id="ivLive" style="display:none;">
+        <div class="quiz-top"><span id="ivCounter">Question 1 of 5</span><span id="ivTimer">1:30</span></div>
+        <div class="quiz-progress-bar"><div id="ivProgress"></div></div>
+        <div class="iv-live-grid">
+            <div>
+                <h2 id="ivQuestion">Loading question...</h2>
+                <button class="quiz-secondary-btn" onclick="ivSpeak()">🔊 Hear question again</button>
+                <p class="iv-label">Your answer <span id="ivMicState"></span></p>
+                <textarea id="ivAnswer" rows="6" placeholder="Speak your answer. Your words appear here. You can fix mistakes by typing."></textarea>
+                <button class="quiz-primary-btn" id="ivNextBtn" onclick="ivNext()">Next question →</button>
+            </div>
+            <div class="iv-side">
+                <video id="ivSelf" class="iv-video small" autoplay muted playsinline></video>
+                <p id="ivFaceState" class="iv-chip">Starting checks...</p>
+                <p id="ivWarnings" class="iv-chip">Warnings: 0 of 3</p>
+            </div>
+        </div>
+        <p id="ivAlert" class="iv-alert" role="alert"></p>
+    </div>
+
+    <!-- 4. Result -->
+    <div id="ivResult" style="display:none;">
+        <div class="quiz-icon" id="ivResultIcon">🏆</div>
+        <h2 id="ivResultTitle"></h2>
+        <p id="ivResultText"></p>
+        <div class="quiz-score-circle"><span id="ivScore">0%</span></div>
+        <p id="ivFeedback"></p>
+        <a id="ivCertBtn" class="quiz-primary-btn iv-link" style="display:none;">🏆 Get certificate</a>
+        <button id="ivRetryBtn" class="quiz-primary-btn" onclick="location.reload()" style="display:none;">Try again</button>
+        <a href="dashboard.html" class="quiz-secondary-btn iv-link">Back to My Learning</a>
+    </div>
+
+</div>
+</main>
+
+<footer>
+    <h2>SkillBridge</h2>
+    <p>Empowering learners. Connecting skills. Building futures.</p>
+    <p class="copyright">© 2026 SkillBridge Learning Platform</p>
+</footer>
+
+<script src="interview.js"></script>
+</body>
+</html>

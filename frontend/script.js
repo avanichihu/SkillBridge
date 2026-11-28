@@ -357,8 +357,8 @@ function loadDashboard() {
                 ${progress >= 100 ? "Completed ✓" : "Continue Learning →"}
             </button>
             ${progress >= 100 ? `
-            <button class="certificate-btn" onclick="window.location.href='certificate.html?course=${course.id}'">
-                 🏆 Get Certificate
+            <button class="certificate-btn" data-interview="${course.id}" onclick="window.location.href='interview.html?course=${course.id}'">
+                 🎤 Take AI Interview
             </button>
             ` : ""}
             <button class="remove-course-btn" onclick="removeCourse(${index})">
@@ -950,7 +950,22 @@ function goBackToLearning() {
    SKILLBRIDGE CERTIFICATE
 ========================= */
 
-function loadCertificate() {
+async function loadCertificate() {
+    const courseParam = new URLSearchParams(window.location.search).get("course");
+    let status = { passed: false };
+    try {
+        const r = await fetch("/api/interview/status/" + encodeURIComponent(courseParam || ""));
+        status = await r.json();
+    } catch (e) { /* server not running */ }
+    if (!status.passed) {
+        alert("Pass the AI interview to receive your certificate.");
+        window.location.href = "interview.html?course=" + encodeURIComponent(courseParam || "");
+        return;
+    }
+    renderCertificate(status);
+}
+
+function renderCertificate(status) {
     const params = new URLSearchParams(window.location.search);
     const courseId = params.get("course");
 
@@ -1001,7 +1016,12 @@ function loadCertificate() {
         today.getTime().toString().slice(-6);
 
     document.getElementById("certificateID").textContent =
-        certificateId;
+        status.certId || certificateId;
+
+    if (status.date) {
+        document.getElementById("certificateDate").textContent =
+            new Date(status.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+    }
 }
 
 // Run only on certificate page
@@ -1222,4 +1242,21 @@ document.addEventListener("DOMContentLoaded", function() {
     if (document.getElementById("instructorCourseList")) {
         loadInstructorDashboard();
     }
+});
+
+
+/* =========================
+   INTERVIEW STATUS ON DASHBOARD
+========================= */
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-interview]").forEach(async function (btn) {
+        const id = btn.getAttribute("data-interview");
+        try {
+            const status = await (await fetch("/api/interview/status/" + encodeURIComponent(id))).json();
+            if (status.passed) {
+                btn.textContent = "🏆 Get Certificate";
+                btn.onclick = function () { window.location.href = "certificate.html?course=" + id; };
+            }
+        } catch (e) { /* keep the interview button */ }
+    });
 });
