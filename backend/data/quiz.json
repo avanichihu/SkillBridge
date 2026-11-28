@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What is Python?",
+    "options": [
+      "A programming language",
+      "A web browser",
+      "An operating system",
+      "A database"
+    ],
+    "correct": 0
+  },
+  {
+    "question": "Which symbol is used to assign a value to a variable in Python?",
+    "options": [
+      "==",
+      "=",
+      ":",
+      "->"
+    ],
+    "correct": 1
+  },
+  {
+    "question": "Which data type is used to store True or False values?",
+    "options": [
+      "String",
+      "Integer",
+      "Boolean",
+      "Float"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which function is used to display output in Python?",
+    "options": [
+      "input()",
+      "show()",
+      "print()",
+      "displayText()"
+    ],
+    "correct": 2
+  },
+  {
+    "question": "Which data type stores decimal numbers?",
+    "options": [
+      "int",
+      "float",
+      "str",
+      "bool"
+    ],
+    "correct": 1
+  }
+]

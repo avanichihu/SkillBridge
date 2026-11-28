@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | My Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Skill<span>Bridge</span></div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="dashboard.html">My Learning</a></li>
+                <li><a href="instructor.html">Instructor</a></li>
+            </ul>
+
+            <a href="courses.html" class="login-btn">Explore</a>
+        </nav>
+    </header>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-hero">
+        <div>
+            <span class="tagline">YOUR PERSONAL LEARNING SPACE</span>
+            <h1>My Learning Dashboard</h1>
+            <p>Keep learning, track your progress and reach your goals.</p>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="dashboard-stats">
+        <div class="dash-stat-card">
+            <span class="dash-stat-icon">📚</span>
+            <h2 id="totalCourses">0</h2>
+            <p>Enrolled Courses</p>
+        </div>
+
+        <div class="dash-stat-card">
+            <span class="dash-stat-icon">📈</span>
+            <h2 id="averageProgress">0%</h2>
+            <p>Average Progress</p>
+        </div>
+
+        <div class="dash-stat-card">
+            <span class="dash-stat-icon">🏆</span>
+            <h2 id="completedCourses">0</h2>
+            <p>Completed Courses</p>
+        </div>
+    </section>
+
+    <!-- My Courses -->
+    <section class="my-learning-section">
+        <div class="my-learning-heading">
+            <div>
+                <h2>My Enrolled Courses</h2>
+                <p>Continue where you left off.</p>
+            </div>
+
+            <a href="courses.html" class="browse-btn">+ Browse Courses</a>
+        </div>
+
+        <div id="myCoursesGrid" class="my-courses-grid"></div>
+
+        <div id="emptyState" class="empty-state" style="display:none;">
+            <div class="empty-icon">🎓</div>
+            <h2>No courses yet!</h2>
+            <p>Enroll in your first course and start learning today.</p>
+            <a href="courses.html" class="primary-btn">Explore Courses →</a>
+        </div>
+    </section>
+
+    <footer>
+        <h2>SkillBridge</h2>
+        <p>Empowering learners. Connecting skills. Building futures.</p>
+        <p class="copyright">© 2026 SkillBridge Learning Platform</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

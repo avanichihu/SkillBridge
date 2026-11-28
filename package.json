@@ -1,0 +1,9 @@
+{
+  "name": "skillbridge",
+  "version": "1.0.0",
+  "description": "SkillBridge online learning platform: frontend, backend and docs",
+  "main": "backend/server.js",
+  "scripts": { "start": "node backend/server.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

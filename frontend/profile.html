@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | SkillBridge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">SkillBridge</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="dashboard.html">My Learning</a>
+            <a href="profile.html" class="active">Profile</a>
+        </div>
+    </nav>
+
+    <!-- PROFILE PAGE -->
+    <section class="profile-page">
+
+        <div class="profile-header">
+            <h1>My Profile</h1>
+            <p>Manage your personal information and learning profile.</p>
+        </div>
+
+        <div class="profile-card">
+
+            <!-- AVATAR -->
+            <div class="profile-avatar" id="profileAvatar">
+                S
+            </div>
+
+            <h2 id="profileDisplayName">Student Name</h2>
+            <p class="profile-subtitle">SkillBridge Learner</p>
+
+            <!-- PROFILE DETAILS -->
+            <div class="profile-details">
+
+                <div class="profile-field">
+                    <label>Full Name</label>
+                    <p id="displayFullName">Not set</p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Email Address</label>
+                    <p id="displayEmail">Not set</p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Course / Branch</label>
+                    <p id="displayBranch">Not set</p>
+                </div>
+
+            </div>
+
+            <!-- EDIT BUTTON -->
+            <button class="edit-profile-btn" onclick="toggleProfileForm()">
+                ✏️ Edit Profile
+            </button>
+
+            <!-- EDIT FORM -->
+            <div class="profile-form" id="profileForm" style="display: none;">
+
+                <h3>Edit Your Profile</h3>
+
+                <div class="form-group">
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentEmail">Email Address</label>
+                    <input type="email" id="studentEmail" placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="studentBranch">Course / Branch</label>
+                    <input type="text" id="studentBranch" placeholder="e.g. CSE (AI & ML)">
+                </div>
+
+                <button class="save-profile-btn" onclick="saveProfile()">
+                    💾 Save Profile
+                </button>
+
+                <button class="cancel-profile-btn" onclick="toggleProfileForm()">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

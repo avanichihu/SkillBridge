@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Course Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Skill<span>Bridge</span></div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="dashboard.html">My Learning</a></li>
+                <li><a href="instructor.html">Instructor</a></li>
+            </ul>
+
+            <a href="#" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <section class="details-hero">
+        <div class="details-content">
+            <span id="courseCategory" class="tagline">COURSE</span>
+
+            <h1 id="courseTitle">Course Title</h1>
+
+            <p id="courseDescription">
+                Course description will appear here.
+            </p>
+
+            <div class="details-meta">
+                <span id="courseLevel">Beginner</span>
+                <span id="courseDuration">6 Weeks</span>
+                <span id="courseLessons">12 Lessons</span>
+            </div>
+
+            <button class="enroll-btn" onclick="enrollCourse()">
+                Enroll Now →
+            </button>
+        </div>
+
+        <div class="details-preview">
+            <div class="preview-icon">🎓</div>
+            <h2>Learn. Practice. Grow.</h2>
+            <p>Your next skill starts here.</p>
+            <div class="preview-note">
+                🎥 Video lessons • 📚 Structured modules
+            </div>
+        </div>
+    </section>
+
+    <section class="details-section">
+
+        <div class="learning-outcomes">
+            <h2>What You'll Learn</h2>
+            <ul id="outcomesList"></ul>
+        </div>
+
+        <div class="curriculum">
+            <h2>Course Curriculum</h2>
+            <p class="curriculum-subtitle">
+                Explore the modules included in this course.
+            </p>
+
+            <div id="modulesList"></div>
+        </div>
+
+    </section>
+
+    <footer>
+        <h2>SkillBridge</h2>
+        <p>Empowering learners. Connecting skills. Building futures.</p>
+        <p class="copyright">© 2026 SkillBridge Learning Platform</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Course Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Skill<span>Bridge</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="dashboard.html">My Learning</a></li>
+        </ul>
+        <a href="courses.html" class="login-btn">Explore</a>
+    </nav>
+</header>
+
+<section class="quiz-header">
+    <a href="learning.html" class="back-link">← Back to Learning</a>
+    <h1>Knowledge Check</h1>
+    <p>Test your knowledge and track your learning progress.</p>
+</section>
+
+<main class="quiz-page">
+
+    <div class="quiz-card" id="quizCard">
+
+        <div class="quiz-top">
+            <span id="quizCourseName">Course Quiz</span>
+            <span id="questionCounter">Question 1 of 5</span>
+        </div>
+
+        <div class="quiz-progress-bar">
+            <div id="quizProgressFill"></div>
+        </div>
+
+        <div id="quizStartScreen">
+            <div class="quiz-icon">📝</div>
+            <h2>Ready to Test Your Knowledge?</h2>
+            <p>Answer the questions and see how much you have learned.</p>
+            <button class="quiz-primary-btn" onclick="beginQuiz()">
+                Start Quiz →
+            </button>
+        </div>
+
+        <div id="quizQuestionScreen" style="display:none;">
+            <h2 id="questionText">Question appears here</h2>
+
+            <div id="answerOptions"></div>
+
+            <p id="answerFeedback"></p>
+
+            <button id="submitAnswerBtn" class="quiz-primary-btn"
+                onclick="checkQuizAnswer()">
+                Submit Answer
+            </button>
+
+            <button id="nextQuestionBtn" class="quiz-primary-btn"
+                onclick="goToNextQuestion()" style="display:none;">
+                Next Question →
+            </button>
+        </div>
+
+        <div id="quizResultScreen" style="display:none;">
+            <div class="quiz-icon">🏆</div>
+            <h2 id="resultTitle">Quiz Completed!</h2>
+            <p id="resultMessage"></p>
+            <div class="quiz-score-circle">
+                <span id="finalScore">0%</span>
+            </div>
+            <p id="scoreDetails"></p>
+
+            <button class="quiz-primary-btn" onclick="restartQuiz()">
+                Retake Quiz
+            </button>
+
+            <button class="quiz-secondary-btn" onclick="goBackToLearning()">
+                Back to Learning
+            </button>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    <h2>SkillBridge</h2>
+    <p>Empowering learners. Connecting skills. Building futures.</p>
+    <p class="copyright">© 2026 SkillBridge Learning Platform</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

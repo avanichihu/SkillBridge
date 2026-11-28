@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Learning Room</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Skill<span>Bridge</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="dashboard.html">My Learning</a></li>
+        </ul>
+        <a href="courses.html" class="login-btn">Explore</a>
+    </nav>
+</header>
+
+<section class="learning-header">
+    <a href="dashboard.html" class="back-link">← Back to My Learning</a>
+    <h1 id="learningTitle">Course Learning Room</h1>
+    <p id="learningSubtitle">Learn at your own pace. Complete lessons and test your knowledge.</p>
+</section>
+
+<section class="learning-layout">
+
+    <!-- Lesson Main Area -->
+    <div class="lesson-main">
+
+        <!-- Video -->
+        <div class="video-container" id="videoContainer">
+            <div class="video-placeholder">
+                <div class="play-icon">▶</div>
+                <h2>Video Lesson</h2>
+                <p>Select a lesson to start learning</p>
+            </div>
+        </div>
+
+        <!-- Lesson Details -->
+        <div class="lesson-content">
+            <span class="lesson-label">CURRENT LESSON</span>
+
+            <h2 id="lessonTitle">Welcome to your course!</h2>
+
+            <p id="lessonDescription">
+                Select a module from the lesson list.
+            </p>
+
+            <button id="completeLessonBtn"
+                class="complete-lesson-btn"
+                onclick="completeCurrentLesson()"
+                disabled>
+                ✓ Mark Lesson as Complete
+            </button>
+        </div>
+        <!-- Quiz Section -->
+        <div class="lesson-quiz-card">
+
+            <div class="quiz-emoji">📝</div>
+
+            <div class="lesson-quiz-info">
+                 <h2>Ready to test your knowledge?</h2>
+                 <p>Complete the lesson and take a short quiz to check what you learned.</p>
+            </div>
+            <a href="quiz.html" class="take-quiz-btn">
+        Take Quiz →
+            </a>
+
+        </div>
+    
+    </div>
+
+    <!-- Course Content Sidebar -->
+    <aside class="lesson-sidebar">
+        <h2>Course Content</h2>
+        <div id="lessonList"></div>
+    </aside>
+
+</section>
+
+<footer>
+    <h2>SkillBridge</h2>
+    <p>Empowering learners. Connecting skills. Building futures.</p>
+    <p class="copyright">© 2026 SkillBridge Learning Platform</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

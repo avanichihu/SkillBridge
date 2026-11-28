@@ -1,0 +1,240 @@
+{
+  "python": {
+    "title": "Python Programming",
+    "category": "PROGRAMMING",
+    "description": "Learn Python from scratch, understand programming fundamentals and build your own mini projects.",
+    "level": "Beginner",
+    "duration": "6 Weeks",
+    "lessons": "12 Lessons",
+    "outcomes": [
+      "Understand Python syntax and fundamentals",
+      "Work with variables and data types",
+      "Use loops and conditional statements",
+      "Create functions in Python",
+      "Build simple Python projects"
+    ],
+    "modules": [
+      [
+        "Module 1: Introduction to Python",
+        "Installing Python and getting started"
+      ],
+      [
+        "Module 2: Variables & Data Types",
+        "Numbers, strings and variables"
+      ],
+      [
+        "Module 3: Conditional Statements",
+        "If, else and elif"
+      ],
+      [
+        "Module 4: Loops",
+        "For loops and while loops"
+      ],
+      [
+        "Module 5: Functions",
+        "Creating and calling functions"
+      ],
+      [
+        "Module 6: Mini Project",
+        "Build a beginner Python application"
+      ]
+    ]
+  },
+  "web": {
+    "title": "Web Development",
+    "category": "WEB DEVELOPMENT",
+    "description": "Learn to create attractive and responsive websites using HTML, CSS and JavaScript.",
+    "level": "Beginner",
+    "duration": "8 Weeks",
+    "lessons": "16 Lessons",
+    "outcomes": [
+      "Build webpages using HTML",
+      "Style websites with CSS",
+      "Understand responsive design",
+      "Add interactions with JavaScript",
+      "Create a personal website"
+    ],
+    "modules": [
+      [
+        "Module 1: HTML Basics",
+        "Structure of web pages"
+      ],
+      [
+        "Module 2: HTML Forms",
+        "Inputs and forms"
+      ],
+      [
+        "Module 3: CSS Styling",
+        "Colors, fonts and layouts"
+      ],
+      [
+        "Module 4: Flexbox & Grid",
+        "Responsive page layouts"
+      ],
+      [
+        "Module 5: JavaScript Basics",
+        "Variables and functions"
+      ],
+      [
+        "Module 6: Website Project",
+        "Build a complete website"
+      ]
+    ]
+  },
+  "java": {
+    "title": "Java Programming",
+    "category": "PROGRAMMING",
+    "description": "Learn Java programming and understand object-oriented concepts through practical coding.",
+    "level": "Intermediate",
+    "duration": "7 Weeks",
+    "lessons": "14 Lessons",
+    "outcomes": [
+      "Understand Java syntax",
+      "Use classes and objects",
+      "Learn object-oriented programming",
+      "Understand inheritance and polymorphism",
+      "Develop simple Java applications"
+    ],
+    "modules": [
+      [
+        "Module 1: Java Introduction",
+        "Setup and first Java program"
+      ],
+      [
+        "Module 2: Variables & Operators",
+        "Data types and expressions"
+      ],
+      [
+        "Module 3: Control Statements",
+        "Conditions and loops"
+      ],
+      [
+        "Module 4: Classes & Objects",
+        "OOP fundamentals"
+      ],
+      [
+        "Module 5: Inheritance",
+        "Inheritance and polymorphism"
+      ],
+      [
+        "Module 6: Mini Project",
+        "Build a Java application"
+      ]
+    ]
+  },
+  "ml": {
+    "title": "Machine Learning",
+    "category": "AI & MACHINE LEARNING",
+    "description": "Explore machine learning fundamentals, data preparation and introductory ML models.",
+    "level": "Intermediate",
+    "duration": "10 Weeks",
+    "lessons": "18 Lessons",
+    "outcomes": [
+      "Understand AI and ML fundamentals",
+      "Explore data preparation",
+      "Understand supervised learning",
+      "Learn introductory ML algorithms",
+      "Explore a simple ML project"
+    ],
+    "modules": [
+      [
+        "Module 1: Introduction to AI & ML",
+        "Core concepts"
+      ],
+      [
+        "Module 2: Data Preparation",
+        "Understanding datasets"
+      ],
+      [
+        "Module 3: Supervised Learning",
+        "Learning from labelled data"
+      ],
+      [
+        "Module 4: Regression",
+        "Predicting numerical values"
+      ],
+      [
+        "Module 5: Classification",
+        "Predicting categories"
+      ],
+      [
+        "Module 6: ML Mini Project",
+        "Simple model demonstration"
+      ]
+    ]
+  },
+  "data": {
+    "title": "Data Science Basics",
+    "category": "DATA SCIENCE",
+    "description": "Learn the fundamentals of data, data analysis, visualization and interpreting insights.",
+    "level": "Beginner",
+    "duration": "5 Weeks",
+    "lessons": "10 Lessons",
+    "outcomes": [
+      "Understand data science fundamentals",
+      "Explore datasets",
+      "Learn basic data analysis",
+      "Understand data visualization",
+      "Interpret simple data insights"
+    ],
+    "modules": [
+      [
+        "Module 1: Data Science Introduction",
+        "What is data science?"
+      ],
+      [
+        "Module 2: Data Types",
+        "Understanding different data"
+      ],
+      [
+        "Module 3: Data Analysis",
+        "Basic analysis methods"
+      ],
+      [
+        "Module 4: Visualization",
+        "Charts and graphs"
+      ],
+      [
+        "Module 5: Data Mini Project",
+        "Analyze a sample dataset"
+      ]
+    ]
+  },
+  "uiux": {
+    "title": "UI/UX Design Basics",
+    "category": "WEB DEVELOPMENT",
+    "description": "Discover user interface and user experience principles to design simple, attractive and user-friendly digital products.",
+    "level": "Beginner",
+    "duration": "4 Weeks",
+    "lessons": "8 Lessons",
+    "outcomes": [
+      "Understand UI and UX concepts",
+      "Learn basic design principles",
+      "Explore colors and typography",
+      "Understand wireframes",
+      "Design a simple app screen"
+    ],
+    "modules": [
+      [
+        "Module 1: UI & UX Introduction",
+        "Understanding UI and UX"
+      ],
+      [
+        "Module 2: Design Principles",
+        "Visual hierarchy and layout"
+      ],
+      [
+        "Module 3: Colors & Typography",
+        "Designing with color and text"
+      ],
+      [
+        "Module 4: Wireframes",
+        "Planning screen layouts"
+      ],
+      [
+        "Module 5: Mini Design Project",
+        "Create a sample app screen"
+      ]
+    ]
+  }
+}

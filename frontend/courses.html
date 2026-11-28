@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Explore Courses</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Skill<span>Bridge</span></div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="dashboard.html">My Learning</a></li>
+                <li><a href="instructor.html">Instructor</a></li>
+            </ul>
+
+            <a href="#" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <!-- Course Hero -->
+    <section class="course-hero">
+        <span class="tagline">EXPLORE • LEARN • GROW</span>
+        <h1>Discover Your Next <span>Skill</span></h1>
+        <p>Find the right course and start building your future today.</p>
+
+        <div class="course-search">
+            <input type="text" id="searchInput"
+                placeholder="Search courses, skills...">
+            <button onclick="searchCourses()">🔍 Search</button>
+        </div>
+    </section>
+
+    <!-- Course Marketplace -->
+    <section class="marketplace">
+
+        <div class="marketplace-heading">
+            <div>
+                <h2>Explore Courses</h2>
+                <p>Choose a course to start your learning journey.</p>
+            </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="category-filters">
+            <button class="filter-btn active" onclick="filterCourses('all', this)">All Courses</button>
+            <button class="filter-btn" onclick="filterCourses('programming', this)">Programming</button>
+            <button class="filter-btn" onclick="filterCourses('web', this)">Web Development</button>
+            <button class="filter-btn" onclick="filterCourses('ai', this)">AI & ML</button>
+            <button class="filter-btn" onclick="filterCourses('data', this)">Data Science</button>
+        </div>
+
+        <!-- Courses Grid -->
+        <div class="courses-grid" id="coursesGrid">
+
+            <div class="course-card" data-category="programming">
+                <div class="course-image python-image">
+                    <span class="course-badge">Beginner</span>
+                    <div class="course-emoji">🐍</div>
+                </div>
+                <div class="course-info">
+                    <span class="course-category">PROGRAMMING</span>
+                    <h3>Python Programming</h3>
+                    <p>Learn Python from basics to coding your own projects.</p>
+                    <div class="course-meta">
+                        <span>⏱ 6 Weeks</span>
+                        <span>📖 12 Lessons</span>
+                    </div>
+                    <a href="course-details.html?course=python" class="course-link">View Course →</a>
+                </div>
+            </div>
+
+            <div class="course-card" data-category="web">
+                <div class="course-image web-image">
+                    <span class="course-badge">Beginner</span>
+                    <div class="course-emoji">🌐</div>
+                </div>
+                <div class="course-info">
+                    <span class="course-category">WEB DEVELOPMENT</span>
+                    <h3>Web Development</h3>
+                    <p>Build beautiful websites with HTML, CSS and JavaScript.</p>
+                    <div class="course-meta">
+                        <span>⏱ 8 Weeks</span>
+                        <span>📖 16 Lessons</span>
+                    </div>
+                    <a href="course-details.html?course=web" class="course-link">View Course →</a>
+                </div>
+            </div>
+
+            <div class="course-card" data-category="programming">
+                <div class="course-image java-image">
+                    <span class="course-badge">Intermediate</span>
+                    <div class="course-emoji">☕</div>
+                </div>
+                <div class="course-info">
+                    <span class="course-category">PROGRAMMING</span>
+                    <h3>Java Programming</h3>
+                    <p>Understand Java, object-oriented programming and coding.</p>
+                    <div class="course-meta">
+                        <span>⏱ 7 Weeks</span>
+                        <span>📖 14 Lessons</span>
+                    </div>
+                    <a href="course-details.html?course=java" class="course-link">View Course →</a>
+                </div>
+            </div>
+
+            <div class="course-card" data-category="ai">
+                <div class="course-image ai-image">
+                    <span class="course-badge">Intermediate</span>
+                    <div class="course-emoji">🤖</div>
+                </div>
+                <div class="course-info">
+                    <span class="course-category">AI & MACHINE LEARNING</span>
+                    <h3>Machine Learning</h3>
+                    <p>Explore AI concepts, ML models and real-world applications.</p>
+                    <div class="course-meta">
+                        <span>⏱ 10 Weeks</span>
+                        <span>📖 18 Lessons</span>
+                    </div>
+                    <a href="course-details.html?course=ml" class="course-link">View Course →</a>
+                </div>
+            </div>
+
+            <div class="course-card" data-category="data">
+                <div class="course-image data-image">
+                    <span class="course-badge">Beginner</span>
+                    <div class="course-emoji">📊</div>
+                </div>
+                <div class="course-info">
+                    <span class="course-category">DATA SCIENCE</span>
+                    <h3>Data Science Basics</h3>
+                    <p>Discover data analysis, visualization and data insights.</p>
+                    <div class="course-meta">
+                        <span>⏱ 5 Weeks</span>
+                        <span>📖 10 Lessons</span>
+                    </div>
+                    <a href="course-details.html?course=data" class="course-link">View Course →</a>
+                </div>
+            </div>
+
+            <div class="course-card" data-category="web">
+                <div class="course-image design-image">
+                    <span class="course-badge">Beginner</span>
+                    <div class="course-emoji">🎨</div>
+                </div>
+                <div class="course-info">
+                    <span class="course-category">WEB DEVELOPMENT</span>
+                    <h3>UI/UX Design Basics</h3>
+                    <p>Learn user-friendly design, layouts and prototyping.</p>
+                    <div class="course-meta">
+                        <span>⏱ 4 Weeks</span>
+                        <span>📖 8 Lessons</span>
+                    </div>
+                    <a href="course-details.html?course=uiux" class="course-link">View Course →</a>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="noCourses" class="no-courses" style="display:none;">
+            No courses found. Try another search.
+        </p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h2>SkillBridge</h2>
+        <p>Empowering learners. Connecting skills. Building futures.</p>
+        <p class="copyright">© 2026 SkillBridge Learning Platform</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

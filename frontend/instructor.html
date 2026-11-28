@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instructor Dashboard | SkillBridge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- INSTRUCTOR NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">SkillBridge</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="courses.html">Courses</a>
+            <a href="dashboard.html">Student Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+    </nav>
+
+    <!-- INSTRUCTOR DASHBOARD -->
+    <section class="instructor-page">
+
+        <!-- HEADER -->
+        <div class="instructor-header">
+            <div>
+                <h1>Instructor Dashboard</h1>
+                <p>Manage courses and monitor student learning progress.</p>
+            </div>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="instructor-stats">
+
+            <div class="instructor-stat-card">
+                <div class="stat-icon">📚</div>
+                <h3>Total Courses</h3>
+                <p id="instructorTotalCourses">0</p>
+            </div>
+
+            <div class="instructor-stat-card">
+                <div class="stat-icon">👨‍🎓</div>
+                <h3>Enrolled Students</h3>
+                <p id="instructorTotalStudents">0</p>
+            </div>
+
+            <div class="instructor-stat-card">
+                <div class="stat-icon">🏆</div>
+                <h3>Completed Courses</h3>
+                <p id="instructorCompletedCourses">0</p>
+            </div>
+
+            <div class="instructor-stat-card">
+                <div class="stat-icon">📈</div>
+                <h3>Average Progress</h3>
+                <p id="instructorAverageProgress">0%</p>
+            </div>
+
+        </div>
+
+        <!-- COURSE OVERVIEW -->
+        <div class="instructor-section">
+
+            <div class="instructor-section-header">
+                <h2>Course Overview</h2>
+                <p>View course enrollment and completion progress.</p>
+            </div>
+
+            <div class="instructor-course-list" id="instructorCourseList">
+                <!-- Courses will be added using JavaScript -->
+            </div>
+
+        </div>
+
+        <!-- STUDENT TABLE -->
+        <div class="instructor-section">
+
+            <div class="instructor-section-header">
+                <h2>Student Enrollment</h2>
+                <p>View students enrolled in your courses.</p>
+            </div>
+
+            <div class="instructor-table-container">
+
+                <table class="instructor-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Progress</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="instructorStudentTable">
+                        <!-- Student data will be added using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

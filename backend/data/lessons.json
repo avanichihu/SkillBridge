@@ -1,0 +1,104 @@
+{
+  "python": [
+    {
+      "title": "Introduction to Python",
+      "description": "Learn what Python is, where it is used, and how to write your first Python program.",
+      "video": "https://www.youtube.com/embed/kqtD5dpn9C8"
+    },
+    {
+      "title": "Python Variables and Data Types",
+      "description": "Understand variables, numbers, strings, and basic data types in Python.",
+      "video": "https://www.youtube.com/embed/fWjsdhR3z3c"
+    },
+    {
+      "title": "Python Conditions and Loops",
+      "description": "Learn how to use if statements, for loops, and while loops.",
+      "video": "https://www.youtube.com/embed/6iF8Xb7Z3wQ"
+    }
+  ],
+  "web": [
+    {
+      "title": "Introduction to Web Development",
+      "description": "Understand how websites work and learn the basics of HTML, CSS, and JavaScript.",
+      "video": "https://www.youtube.com/embed/W6NZfCO5SIk"
+    },
+    {
+      "title": "HTML Basics",
+      "description": "Learn headings, paragraphs, links, images, and HTML page structure.",
+      "video": "https://www.youtube.com/embed/UB1O30fR-EE"
+    },
+    {
+      "title": "CSS Styling",
+      "description": "Learn how to add colors, layouts, spacing, and styles to websites.",
+      "video": "https://www.youtube.com/embed/yfoY53QXEnI"
+    }
+  ],
+  "java": [
+    {
+      "title": "Introduction to Java",
+      "description": "Learn the fundamentals of Java programming and its features.",
+      "video": "https://www.youtube.com/embed/eIrMbAQSU34"
+    },
+    {
+      "title": "Java Variables and Data Types",
+      "description": "Understand variables, data types, and operators in Java.",
+      "video": "https://www.youtube.com/embed/GoXwIVyNvX0"
+    },
+    {
+      "title": "Java Control Statements",
+      "description": "Learn conditions, loops, and decision-making in Java.",
+      "video": "https://www.youtube.com/embed/A74TOX803D0"
+    }
+  ],
+  "ml": [
+    {
+      "title": "Introduction to Machine Learning",
+      "description": "Understand AI, Machine Learning, and real-world applications.",
+      "video": "https://www.youtube.com/embed/GwIo3gDZCVQ"
+    },
+    {
+      "title": "Types of Machine Learning",
+      "description": "Explore supervised, unsupervised, and reinforcement learning.",
+      "video": "https://www.youtube.com/embed/ukzFI9rgwfU"
+    },
+    {
+      "title": "Machine Learning Applications",
+      "description": "Discover how machine learning is used in real-world systems.",
+      "video": "https://www.youtube.com/embed/1FZ0A1Q2X7Y"
+    }
+  ],
+  "data": [
+    {
+      "title": "Introduction to Data Science",
+      "description": "Discover data science and how data helps in decision-making.",
+      "video": "https://www.youtube.com/embed/X3paOmcrTjQ"
+    },
+    {
+      "title": "Data Analysis Basics",
+      "description": "Learn how data is collected, cleaned, and analyzed.",
+      "video": "https://www.youtube.com/embed/r-uOLxNrNk8"
+    },
+    {
+      "title": "Data Visualization",
+      "description": "Understand how charts and graphs help represent information.",
+      "video": "https://www.youtube.com/embed/GPVsHOlRBBI"
+    }
+  ],
+  "uiux": [
+    {
+      "title": "Introduction to UI/UX Design",
+      "description": "Understand the difference between User Interface and User Experience.",
+      "video": "https://www.youtube.com/embed/c9Wg6Cb_YlU"
+    },
+    {
+      "title": "Design Principles",
+      "description": "Learn colors, typography, spacing, and visual hierarchy.",
+      "video": "https://www.youtube.com/embed/3Y1e9G5q5x0"
+    },
+    {
+      "title": "Wireframing and Prototyping",
+      "description": "Learn how to plan and design a website or app interface.",
+      "video": "https://www.youtube.com/embed/4W4LvQ5x5x0"
+    }
+  ]
+}
