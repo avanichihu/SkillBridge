@@ -25,7 +25,7 @@ It runs on plain Node.js with **no dependencies** (no Express, no `npm install`)
 | API | REST-style JSON endpoints under `/api` |
 | Data | JSON files in `backend/data/` |
 | Resume reading | pdf.js and mammoth.js, loaded from a CDN in the browser |
-| Interview AI | Claude API (optional), with a built-in fallback |
+| Interview AI |  with a built-in fallback |
 
 ## Getting started
 
@@ -42,17 +42,6 @@ Open http://localhost:3000. To use another port: `PORT=5000 npm start`.
 Quick check: http://localhost:3000/api/health should return `{"status":"ok"}`.
 
 If you see `EADDRINUSE`, an old server is still running. Stop it with `lsof -ti:3000 | xargs kill`, then run `npm start` again.
-
-### Optional: Claude-powered interview
-
-Set your API key before starting the server. Claude then writes the interview questions and grades the answers. Without it, a built-in question set and keyword scorer are used, which is much weaker.
-
-~~~bash
-export ANTHROPIC_API_KEY=your_key_here
-npm start
-~~~
-
-The key stays on the server. Never put it in a file in this folder.
 
 ## How a student uses it
 
