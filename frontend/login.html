@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="onboarding.css">
+    <script src="theme.js"></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Skill<span>Bridge</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+        </ul>
+        <a href="courses.html" class="login-btn">Explore</a>
+    </nav>
+</header>
+
+<main class="quiz-page">
+<div class="quiz-card ob-auth">
+    <div class="ob-tabs">
+        <button id="tabLogin" class="ob-tab on" type="button">Log in</button>
+        <button id="tabRegister" class="ob-tab" type="button">Create account</button>
+    </div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p id="authSub">Log in to continue your learning journey.</p>
+
+    <div class="ob-field" id="nameField" style="display:none;">
+        <label for="name">Full name</label>
+        <input id="name" type="text" autocomplete="name" placeholder="Your name">
+    </div>
+    <div class="ob-field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+    </div>
+    <div class="ob-field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+    </div>
+    <p id="authMsg" class="ob-error" role="alert"></p>
+    <button id="authBtn" class="quiz-primary-btn" type="button">Log in</button>
+</div>
+</main>
+
+<footer>
+    <h2>SkillBridge</h2>
+    <p>Empowering learners. Connecting skills. Building futures.</p>
+    <p class="copyright">© 2026 SkillBridge Learning Platform</p>
+</footer>
+
+<script src="auth.js"></script>
+<script>
+(function () {
+    var mode = "login";
+    var $ = function (id) { return document.getElementById(id); };
+    var next = new URLSearchParams(location.search).get("next");
+    if (window.SBAuth && SBAuth.token() && SBAuth.user()) {
+        location.replace(SBAuth.user().onboarded ? "dashboard.html" : "onboarding.html");
+    }
+
+    function setMode(m) {
+        mode = m;
+        $("tabLogin").classList.toggle("on", m === "login");
+        $("tabRegister").classList.toggle("on", m === "register");
+        $("nameField").style.display = m === "register" ? "block" : "none";
+        $("authTitle").textContent = m === "register" ? "Create your account" : "Welcome back";
+        $("authSub").textContent = m === "register" ? "Sign up, upload your resume and get a course path made for you." : "Log in to continue your learning journey.";
+        $("authBtn").textContent = m === "register" ? "Create account" : "Log in";
+        $("password").autocomplete = m === "register" ? "new-password" : "current-password";
+        $("authMsg").textContent = "";
+    }
+    $("tabLogin").onclick = function () { setMode("login"); };
+    $("tabRegister").onclick = function () { setMode("register"); };
+
+    function submit() {
+        var data = { email: $("email").value, password: $("password").value };
+        if (mode === "register") data.name = $("name").value;
+        $("authBtn").disabled = true;
+        $("authMsg").textContent = "";
+        fetch("/api/auth/" + mode, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+            .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); return j; }); })
+            .then(function (res) {
+                SBAuth.set(res.token, res.user);
+                if (!res.user.onboarded) location.href = "onboarding.html";
+                else location.href = next && /^[a-z-]+\.html/.test(next) ? next : "dashboard.html";
+            })
+            .catch(function (e) {
+                $("authMsg").textContent = e.message === "Failed to fetch" ? "Cannot reach the server. Run npm start." : e.message;
+                $("authBtn").disabled = false;
+            });
+    }
+    $("authBtn").onclick = submit;
+    ["email", "password", "name"].forEach(function (id) {
+        $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+{
+  "settings": {
+    "moduleQuizPassMark": 60,
+    "finalPassMark": 60,
+    "hardMinPercent": 40,
+    "finalPerLevel": 5,
+    "interviewPassMark": 60,
+    "maxAttempts": 5,
+    "waitMinutes": 10,
+    "moduleQuizSize": 5
+  },
+  "modules": [
+    {
+      "id": "jv-m1",
+      "title": "Module 1: Java Basics",
+      "lessons": [
+        {
+          "id": "jv-m1-l1",
+          "title": "What is Java?",
+          "content": "Java is a popular, object-oriented programming language. Code is compiled into bytecode that runs on the Java Virtual Machine (JVM), so the same program runs on Windows, Mac and Linux.\n\nA first program:\n\n    public class Hello {\n        public static void main(String[] args) {\n            System.out.println(\"Hello, world!\");\n        }\n    }\n\nEvery Java program starts running in the main method.\n\nKey idea: write once, run anywhere.",
+          "video": "https://www.youtube.com/embed/eIrMbAQSU34"
+        },
+        {
+          "id": "jv-m1-l2",
+          "title": "Variables and data types",
+          "content": "A variable stores a value and has a type. Common types: int (whole numbers), double (decimals), boolean (true or false), char (one character) and String (text).\n\n    int age = 20;\n    double price = 9.99;\n    boolean done = false;\n    String name = \"Asha\";\n\nJava is statically typed: you declare the type and it cannot change. Each statement ends with a semicolon.",
+          "video": "https://www.youtube.com/embed/GoXwIVyNvX0"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Java code is compiled into:",
+          "options": [
+            "Machine code for one OS only",
+            "Bytecode that runs on the JVM",
+            "Plain text",
+            "HTML"
+          ],
+          "correct": 1,
+          "explanation": "Java compiles to bytecode, which the JVM runs on any platform.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "jv-m1-l1"
+        },
+        {
+          "question": "Where does a Java program start running?",
+          "options": [
+            "The main method",
+            "The first line of the file",
+            "The class name",
+            "The import statement"
+          ],
+          "correct": 0,
+          "explanation": "Execution starts in the main method.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "jv-m1-l1"
+        },
+        {
+          "question": "Which type stores true or false?",
+          "options": [
+            "int",
+            "String",
+            "char",
+            "boolean"
+          ],
+          "correct": 3,
+          "explanation": "boolean holds true or false.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "jv-m1-l2"
+        },
+        {
+          "question": "Which line correctly declares a whole number?",
+          "options": [
+            "number count = 5;",
+            "count = int 5;",
+            "int count = 5;",
+            "int = count 5;"
+          ],
+          "correct": 2,
+          "explanation": "The type comes first, then the name, then the value.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "jv-m1-l2"
+        },
+        {
+          "question": "What does statically typed mean in Java?",
+          "options": [
+            "Variables can change type freely",
+            "You declare a variable's type and it stays fixed",
+            "Code never changes",
+            "There are no types"
+          ],
+          "correct": 1,
+          "explanation": "Every variable has a fixed declared type.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "jv-m1-l2"
+        }
+      ]
+    },
+    {
+      "id": "jv-m2",
+      "title": "Module 2: Control Flow and Objects",
+      "lessons": [
+        {
+          "id": "jv-m2-l1",
+          "title": "Conditions and loops",
+          "content": "Use if / else to choose between actions:\n\n    if (age >= 18) {\n        System.out.println(\"Adult\");\n    } else {\n        System.out.println(\"Minor\");\n    }\n\nA for loop repeats a block a set number of times:\n\n    for (int i = 0; i < 5; i++) {\n        System.out.println(i);\n    }\n\nA while loop repeats as long as its condition is true. Use == to compare values, not =.",
+          "video": "https://www.youtube.com/embed/A74TOX803D0"
+        },
+        {
+          "id": "jv-m2-l2",
+          "title": "Classes and objects",
+          "content": "A class is a blueprint, and an object is one thing built from it.\n\n    class Dog {\n        String name;\n        void bark() { System.out.println(name + \" says woof\"); }\n    }\n\n    Dog d = new Dog();\n    d.name = \"Rex\";\n    d.bark();\n\nThe new keyword creates an object. Objects hold data (fields) and actions (methods). Inheritance lets one class extend another with the extends keyword."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which operator compares two values for equality?",
+          "options": [
+            "==",
+            "=",
+            "=>",
+            "=:"
+          ],
+          "correct": 0,
+          "explanation": "== compares; = assigns.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "jv-m2-l1"
+        },
+        {
+          "question": "How many times does for (int i = 0; i < 5; i++) run its body?",
+          "options": [
+            "4",
+            "6",
+            "Forever",
+            "5"
+          ],
+          "correct": 3,
+          "explanation": "i takes the values 0, 1, 2, 3, 4.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "jv-m2-l1"
+        },
+        {
+          "question": "A class is best described as:",
+          "options": [
+            "A variable",
+            "A loop",
+            "A blueprint for objects",
+            "A comment"
+          ],
+          "correct": 2,
+          "explanation": "Objects are built from a class.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "jv-m2-l2"
+        },
+        {
+          "question": "Which keyword creates a new object?",
+          "options": [
+            "make",
+            "new",
+            "create",
+            "object"
+          ],
+          "correct": 1,
+          "explanation": "new creates an object from a class.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "jv-m2-l2"
+        },
+        {
+          "question": "Which keyword makes a class inherit from another?",
+          "options": [
+            "extends",
+            "implements",
+            "inherits",
+            "super"
+          ],
+          "correct": 0,
+          "explanation": "class B extends A makes B inherit from A.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "jv-m2-l2"
+        }
+      ]
+    }
+  ],
+  "finalBank": [
+    {
+      "question": "Which method is the entry point of a Java program?",
+      "options": [
+        "start",
+        "run",
+        "init",
+        "main"
+      ],
+      "correct": 3,
+      "explanation": "Java programs start in main.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m1-l1",
+      "id": "jv-f-e1",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which type holds text?",
+      "options": [
+        "char",
+        "int",
+        "String",
+        "boolean"
+      ],
+      "correct": 2,
+      "explanation": "String holds text.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m1-l2",
+      "id": "jv-f-e2",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which symbol ends a Java statement?",
+      "options": [
+        ".",
+        ";",
+        ":",
+        ","
+      ],
+      "correct": 1,
+      "explanation": "Statements end with a semicolon.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m1-l2",
+      "id": "jv-f-e3",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "What does JVM stand for?",
+      "options": [
+        "Java Virtual Machine",
+        "Java Variable Method",
+        "Joint Visual Module",
+        "Java Version Manager"
+      ],
+      "correct": 0,
+      "explanation": "The JVM runs Java bytecode.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m1-l1",
+      "id": "jv-f-e4",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which keyword creates an object?",
+      "options": [
+        "make",
+        "build",
+        "class",
+        "new"
+      ],
+      "correct": 3,
+      "explanation": "new creates objects.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m2-l2",
+      "id": "jv-f-e5",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "What is printed? int x = 7; if (x > 5) { print A } else { print B }",
+      "options": [
+        "B",
+        "AB",
+        "A",
+        "Nothing"
+      ],
+      "correct": 2,
+      "explanation": "7 > 5 is true, so the if branch runs.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m2-l1",
+      "id": "jv-f-m1",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Which type is best for a price like 9.99?",
+      "options": [
+        "int",
+        "double",
+        "boolean",
+        "char"
+      ],
+      "correct": 1,
+      "explanation": "double holds decimals.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m1-l2",
+      "id": "jv-f-m2",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "What is a field in a class?",
+      "options": [
+        "A variable that belongs to an object",
+        "A loop",
+        "A file",
+        "A comment"
+      ],
+      "correct": 0,
+      "explanation": "Fields hold an object's data.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m2-l2",
+      "id": "jv-f-m3",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Why can Java run on many operating systems?",
+      "options": [
+        "Each OS has its own Java code",
+        "Browsers interpret it",
+        "It has no compiler",
+        "Bytecode runs on the JVM, which exists for each OS"
+      ],
+      "correct": 3,
+      "explanation": "The JVM hides the OS differences.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m1-l1",
+      "id": "jv-f-m4",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Which comparison is correct inside an if?",
+      "options": [
+        "if (x = 5)",
+        "if (x := 5)",
+        "if (x == 5)",
+        "if x == 5"
+      ],
+      "correct": 2,
+      "explanation": "Use == and brackets.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m2-l1",
+      "id": "jv-f-m5",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "In Java, what does int a = 10; int b = 3; a / b give?",
+      "options": [
+        "3.33",
+        "3",
+        "4",
+        "3.0"
+      ],
+      "correct": 1,
+      "explanation": "Integer division drops the remainder.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m1-l2",
+      "id": "jv-f-h1",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "What happens if you assign a String to an int variable?",
+      "options": [
+        "Compile error because types are fixed",
+        "It converts automatically",
+        "It becomes 0",
+        "Only a warning"
+      ],
+      "correct": 0,
+      "explanation": "Static typing rejects it.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m1-l2",
+      "id": "jv-f-h2",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which statement about while loops is true?",
+      "options": [
+        "They always run at least once",
+        "They cannot use break",
+        "They need a counter",
+        "They run while the condition is true and may never run"
+      ],
+      "correct": 3,
+      "explanation": "The condition is checked first.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m2-l1",
+      "id": "jv-f-h3",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "If class Cat extends Animal, what does Cat get?",
+      "options": [
+        "Nothing",
+        "Only Animal's name",
+        "Animal's accessible fields and methods",
+        "Only private data"
+      ],
+      "correct": 2,
+      "explanation": "Inheritance passes down members.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m2-l2",
+      "id": "jv-f-h4",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "How many times does while (n > 0) { n--; } run if n starts at 3?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ],
+      "correct": 1,
+      "explanation": "n goes 3, 2, 1 then stops at 0.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "jv-m2-l1",
+      "id": "jv-f-h5",
+      "difficulty": "HARD"
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "settings": {
+    "moduleQuizPassMark": 60,
+    "finalPassMark": 60,
+    "hardMinPercent": 40,
+    "finalPerLevel": 5,
+    "interviewPassMark": 60,
+    "maxAttempts": 5,
+    "waitMinutes": 10,
+    "moduleQuizSize": 5
+  },
+  "modules": [
+    {
+      "id": "ml-m1",
+      "title": "Module 1: Introduction to Machine Learning",
+      "lessons": [
+        {
+          "id": "ml-m1-l1",
+          "title": "What is machine learning?",
+          "content": "Machine learning (ML) lets computers learn patterns from data instead of following hand-written rules. For example, instead of coding rules to spot spam, you show a model thousands of spam and normal emails and it learns the difference.\n\nKey terms: a feature is an input measurement (such as email length), a label is the answer we want to predict, and a model is the learned pattern.\n\nKey idea: more good data usually gives a better model.",
+          "video": "https://www.youtube.com/embed/GwIo3gDZCVQ"
+        },
+        {
+          "id": "ml-m1-l2",
+          "title": "Types of learning",
+          "content": "There are three main types of learning.\n\nSupervised learning uses labelled data. The model learns to predict a label, for example a house price (regression) or spam vs not spam (classification).\n\nUnsupervised learning uses data without labels. The model finds structure by itself, for example grouping customers into clusters.\n\nReinforcement learning learns by trial and reward, like a game-playing agent that earns points for good moves.",
+          "video": "https://www.youtube.com/embed/ukzFI9rgwfU"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "In machine learning, a label is:",
+          "options": [
+            "The answer we want to predict",
+            "An input measurement",
+            "The model's code",
+            "A file name"
+          ],
+          "correct": 0,
+          "explanation": "Labels are the target answers.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ml-m1-l1"
+        },
+        {
+          "question": "ML differs from normal programming because the computer:",
+          "options": [
+            "Needs no data",
+            "Never makes mistakes",
+            "Only runs on GPUs",
+            "Learns patterns from data"
+          ],
+          "correct": 3,
+          "explanation": "ML learns rules from examples.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ml-m1-l1"
+        },
+        {
+          "question": "Predicting a house price is an example of:",
+          "options": [
+            "Classification",
+            "Clustering",
+            "Regression",
+            "Reinforcement"
+          ],
+          "correct": 2,
+          "explanation": "Predicting a number is regression.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ml-m1-l2"
+        },
+        {
+          "question": "Grouping customers without labels is:",
+          "options": [
+            "Supervised learning",
+            "Unsupervised learning",
+            "Reinforcement learning",
+            "Regression"
+          ],
+          "correct": 1,
+          "explanation": "No labels means unsupervised.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ml-m1-l2"
+        },
+        {
+          "question": "Which type learns from rewards?",
+          "options": [
+            "Reinforcement learning",
+            "Supervised learning",
+            "Unsupervised learning",
+            "Clustering"
+          ],
+          "correct": 0,
+          "explanation": "Reinforcement learning uses rewards.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ml-m1-l2"
+        }
+      ]
+    },
+    {
+      "id": "ml-m2",
+      "title": "Module 2: Building and Testing Models",
+      "lessons": [
+        {
+          "id": "ml-m2-l1",
+          "title": "Training and testing data",
+          "content": "To check a model honestly, split data into a training set and a test set, commonly 80% and 20%. The model learns from the training set and is judged on the test set, which it has never seen.\n\nIf you test on the same data you trained on, the score looks great but tells you nothing about new data. A validation set can also be kept aside for tuning settings.",
+          "video": "https://www.youtube.com/embed/1FZ0A1Q2X7Y"
+        },
+        {
+          "id": "ml-m2-l2",
+          "title": "Overfitting and evaluation",
+          "content": "Overfitting means a model memorises the training data, including noise, so it scores high in training but poorly on new data. Underfitting means the model is too simple to learn the pattern at all.\n\nAccuracy is the share of correct predictions. It can mislead when classes are unbalanced: a model that always says \"not fraud\" is 99% accurate if only 1% of cases are fraud. In such cases precision and recall give a clearer picture."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why do we keep a test set?",
+          "options": [
+            "To train faster",
+            "To store labels",
+            "To add features",
+            "To judge the model on unseen data"
+          ],
+          "correct": 3,
+          "explanation": "The test set gives an honest score.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ml-m2-l1"
+        },
+        {
+          "question": "A common train/test split is:",
+          "options": [
+            "50% / 50% always",
+            "1% / 99%",
+            "80% / 20%",
+            "100% / 0%"
+          ],
+          "correct": 2,
+          "explanation": "80/20 is a common choice.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ml-m2-l1"
+        },
+        {
+          "question": "Overfitting means the model:",
+          "options": [
+            "Is too simple",
+            "Memorises training data and fails on new data",
+            "Has no data",
+            "Is accurate everywhere"
+          ],
+          "correct": 1,
+          "explanation": "It fits noise in the training data.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ml-m2-l2"
+        },
+        {
+          "question": "Accuracy can mislead when:",
+          "options": [
+            "Classes are unbalanced",
+            "Data is large",
+            "Labels exist",
+            "The model is supervised"
+          ],
+          "correct": 0,
+          "explanation": "A majority-class guess can look accurate.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ml-m2-l2"
+        },
+        {
+          "question": "Underfitting means the model:",
+          "options": [
+            "Learned the noise",
+            "Used a test set",
+            "Is unsupervised",
+            "Is too simple to learn the pattern"
+          ],
+          "correct": 3,
+          "explanation": "It misses the pattern.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ml-m2-l2"
+        }
+      ]
+    }
+  ],
+  "finalBank": [
+    {
+      "question": "A feature is:",
+      "options": [
+        "The answer to predict",
+        "The final score",
+        "An input measurement used to predict",
+        "A file"
+      ],
+      "correct": 2,
+      "explanation": "Features are inputs.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m1-l1",
+      "id": "ml-f-e1",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which is a supervised task?",
+      "options": [
+        "Clustering unlabelled data",
+        "Spam detection with labelled emails",
+        "An agent learning by reward",
+        "Random guessing"
+      ],
+      "correct": 1,
+      "explanation": "Labelled examples mean supervised.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m1-l2",
+      "id": "ml-f-e2",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "What does ML learn from?",
+      "options": [
+        "Data",
+        "Only hand-written rules",
+        "Passwords",
+        "Screens"
+      ],
+      "correct": 0,
+      "explanation": "Models learn patterns from data.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m1-l1",
+      "id": "ml-f-e3",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Classification predicts:",
+      "options": [
+        "Only a continuous number",
+        "Nothing",
+        "A file",
+        "A category"
+      ],
+      "correct": 3,
+      "explanation": "Classes like spam or not spam.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m1-l2",
+      "id": "ml-f-e4",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "What is the test set for?",
+      "options": [
+        "Training",
+        "Cleaning",
+        "Final unbiased evaluation",
+        "Labelling"
+      ],
+      "correct": 2,
+      "explanation": "It checks performance on unseen data.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m2-l1",
+      "id": "ml-f-e5",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which is a regression task?",
+      "options": [
+        "Spam or not spam",
+        "Predicting tomorrow's temperature",
+        "Grouping users",
+        "Choosing a game move"
+      ],
+      "correct": 1,
+      "explanation": "A number is predicted.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m1-l2",
+      "id": "ml-f-m1",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Training score 99% but test score 60% suggests:",
+      "options": [
+        "Overfitting",
+        "Underfitting",
+        "A perfect model",
+        "No data"
+      ],
+      "correct": 0,
+      "explanation": "Great on training, poor on new data.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m2-l2",
+      "id": "ml-f-m2",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "K-means clustering is:",
+      "options": [
+        "Supervised",
+        "Reinforcement",
+        "A label type",
+        "Unsupervised"
+      ],
+      "correct": 3,
+      "explanation": "It groups unlabelled data.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m1-l2",
+      "id": "ml-f-m3",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Why not test on the training data?",
+      "options": [
+        "It is illegal",
+        "It is slower",
+        "The score would be overly optimistic",
+        "Labels disappear"
+      ],
+      "correct": 2,
+      "explanation": "The model has already seen it.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m2-l1",
+      "id": "ml-f-m4",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "A model scores low on both training and test sets. Likely:",
+      "options": [
+        "Overfitting",
+        "Underfitting",
+        "A perfect fit",
+        "Too much data"
+      ],
+      "correct": 1,
+      "explanation": "It is too simple.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m2-l2",
+      "id": "ml-f-m5",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "99% of transactions are genuine. A model that always predicts genuine has accuracy:",
+      "options": [
+        "99%, but it catches no fraud",
+        "1%",
+        "50%",
+        "0%"
+      ],
+      "correct": 0,
+      "explanation": "Accuracy hides the failure on the rare class.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m2-l2",
+      "id": "ml-f-h1",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which helps reduce overfitting?",
+      "options": [
+        "Testing on training data",
+        "Removing the test set",
+        "Memorising labels",
+        "More training data"
+      ],
+      "correct": 3,
+      "explanation": "More varied data generalises better.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m2-l2",
+      "id": "ml-f-h2",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Recall measures:",
+      "options": [
+        "The share of all predictions that were right",
+        "Training time",
+        "The share of actual positives the model found",
+        "Number of features"
+      ],
+      "correct": 2,
+      "explanation": "Recall is about missed positives.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m2-l2",
+      "id": "ml-f-h3",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Data leakage happens when:",
+      "options": [
+        "Data is encrypted",
+        "Information from the test set influences training",
+        "Labels are missing",
+        "The model is small"
+      ],
+      "correct": 1,
+      "explanation": "It makes scores unrealistically high.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m2-l1",
+      "id": "ml-f-h4",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which problem needs labelled data?",
+      "options": [
+        "Supervised classification",
+        "Clustering",
+        "Finding hidden groups",
+        "Exploring unlabelled logs"
+      ],
+      "correct": 0,
+      "explanation": "Supervised learning needs labels.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ml-m1-l2",
+      "id": "ml-f-h5",
+      "difficulty": "HARD"
+    }
+  ]
+}

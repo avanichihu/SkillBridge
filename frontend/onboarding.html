@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Your Learning Path</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="onboarding.css">
+    <script src="theme.js"></script>
+    <script src="auth.js"></script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">Skill<span>Bridge</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="dashboard.html">My Learning</a></li>
+        </ul>
+        <a href="dashboard.html" class="login-btn">Dashboard</a>
+    </nav>
+</header>
+
+<section class="quiz-header">
+    <h1>Your Learning Path</h1>
+    <p id="obHello">Let's find the right courses for you.</p>
+</section>
+
+<main class="quiz-page">
+<div class="quiz-card">
+    <div class="ob-steps" id="obSteps">
+        <span class="ob-dot on">1 Resume</span><span class="ob-dot">2 Goal</span><span class="ob-dot">3 Pretest</span><span class="ob-dot">4 Your path</span>
+    </div>
+
+    <!-- 1. Resume -->
+    <div id="stepResume">
+        <h2>Upload your resume</h2>
+        <p>We read the skills in your resume to build a pretest. Your resume file is not stored, only the skills we find.</p>
+        <label class="ob-drop" for="resumeFile">
+            <span id="resumeName">Choose a PDF, DOCX or TXT file</span>
+            <input id="resumeFile" type="file" accept=".pdf,.docx,.txt" hidden>
+        </label>
+        <p class="ob-or">or paste your resume text</p>
+        <textarea id="resumeText" rows="6" class="ob-text" placeholder="Paste your resume here..."></textarea>
+        <p id="resumeMsg" class="ob-error" role="alert"></p>
+        <button class="quiz-primary-btn" id="resumeBtn" type="button">Analyse resume</button>
+        <div id="skillsFound" style="display:none;">
+            <h3>Skills we found</h3>
+            <div id="skillChips" class="ob-chips"></div>
+            <button class="quiz-primary-btn" id="toGoalBtn" type="button">Continue →</button>
+        </div>
+    </div>
+
+    <!-- 2. Goal -->
+    <div id="stepGoal" style="display:none;">
+        <h2>What do you want to become?</h2>
+        <p>Your course path is built around this goal.</p>
+        <div id="goalList" class="ob-goals"></div>
+        <input id="goalNote" class="ob-input" type="text" maxlength="200" placeholder="Anything else? e.g. I want to work at a startup (optional)">
+        <p id="goalMsg" class="ob-error" role="alert"></p>
+        <button class="quiz-primary-btn" id="goalBtn" type="button">Start pretest →</button>
+    </div>
+
+    <!-- 3. Pretest -->
+    <div id="stepTest" style="display:none;">
+        <div class="quiz-top"><span id="ptCounter"></span><span id="ptTopic"></span></div>
+        <div class="quiz-progress-bar"><div id="ptProgress"></div></div>
+        <h2 id="ptQuestion"></h2>
+        <div id="ptOptions" class="ob-options"></div>
+        <p id="ptMsg" class="ob-error" role="alert"></p>
+        <button class="quiz-primary-btn" id="ptNext" type="button">Next →</button>
+    </div>
+
+    <!-- 4. Result -->
+    <div id="stepResult" style="display:none;">
+        <h2 id="resTitle">Your path</h2>
+        <h3>Your level</h3>
+        <div id="levelBars"></div>
+        <div id="gapBox" style="display:none;"><h3>Skills to build for your goal</h3><div id="gapChips" class="ob-chips"></div></div>
+        <h3>Recommended courses</h3>
+        <div id="recList"></div>
+        <a href="dashboard.html" class="quiz-primary-btn ob-link">Go to dashboard</a>
+        <button class="quiz-secondary-btn" id="restartBtn" type="button">Redo resume and pretest</button>
+    </div>
+</div>
+</main>
+
+<footer>
+    <h2>SkillBridge</h2>
+    <p>Empowering learners. Connecting skills. Building futures.</p>
+    <p class="copyright">© 2026 SkillBridge Learning Platform</p>
+</footer>
+
+<script src="onboarding.js"></script>
+</body>
+</html>

@@ -6,13 +6,20 @@ let stream, audioCtx, analyser, meterTimer;
 let session, qIndex = 0, answers = [], violations = [], ended = false;
 let timerId, faceTimer, recognition, listening = false, faceMisses = 0, lastFlag = {};
 
-// ---- setup: course must be 100% complete ----
-(function init() {
-    const enrolled = JSON.parse(localStorage.getItem("skillbridgeCourses") || "[]");
-    const course = enrolled.find((c) => c.id === courseId);
-    if (!course) return block("Course not found. Open the interview from My Learning.");
-    if (Number(course.progress) < 100) return block("Finish all lessons in " + course.title + " before the interview.");
-    $("interviewCourse").textContent = "Course: " + course.title;
+// ---- setup: the final quiz must be passed ----
+(async function init() {
+    if (!SB.requireLogin()) return;
+    const enc = encodeURIComponent;
+    if (!courseId) return block("Open the interview from My Learning.");
+    try {
+        const p = await SB.api("/api/courses/" + enc(courseId) + "/progress");
+        if (!p.enrolled) return block("You are not enrolled in this course.");
+        if (p.interview.status === "LOCKED") return block("The interview is locked. " + (p.nextStep || "Pass the final quiz first."));
+        if (p.interview.status === "COMPLETED") return block("You already passed the interview. Open your certificate from My Learning.");
+        const info = await SB.api("/api/courses/" + enc(courseId));
+        $("interviewCourse").textContent = "Course: " + info.title;
+    } catch (e) { return block(e.message); }
+    $("ivConsent").disabled = false;
     $("ivConsent").addEventListener("change", (e) => ($("ivCheckBtn").disabled = !e.target.checked));
 })();
 
@@ -54,9 +61,7 @@ async function ivCheckDevices() {
 async function ivStart() {
     $("ivStartBtn").disabled = true;
     try {
-        const r = await fetch("/api/interview/questions/" + encodeURIComponent(courseId));
-        session = await r.json();
-        if (!r.ok) throw new Error(session.error);
+        session = await SB.api("/api/interview/questions/" + encodeURIComponent(courseId));
     } catch (e) {
         $("ivStartBtn").disabled = false;
         return ($("ivCheckMsg").textContent = "Could not load questions. Run the site with npm start. " + (e.message || ""));
@@ -161,20 +166,7 @@ function startMonitoring() {
     ["copy", "paste", "cut", "contextmenu"].forEach((ev) => document.addEventListener(ev, (e) => { if (!ended) { e.preventDefault(); flag(ev, "copy, paste and right-click are blocked."); } }));
     stream.getTracks().forEach((t) => t.addEventListener("ended", () => flag("device", "camera or microphone was turned off.")));
 
-    if ("FaceDetector" in window) {
-        const detector = new FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
-        faceTimer = setInterval(async () => {
-            try {
-                const faces = await detector.detect($("ivSelf"));
-                $("ivFaceState").classList.toggle("bad", faces.length !== 1);
-                if (faces.length === 1) { faceMisses = 0; $("ivFaceState").textContent = "Face detected"; }
-                else if (faces.length > 1) { $("ivFaceState").textContent = "More than one face"; flag("multiface", "more than one person is on camera."); }
-                else if (++faceMisses >= 3) { $("ivFaceState").textContent = "Face not visible"; flag("noface", "your face is not visible."); }
-            } catch (e) {}
-        }, 2000);
-    } else {
-        $("ivFaceState").textContent = "Face check unavailable in this browser (use Chrome)";
-    }
+    startFaceCheck();
 }
 
 // ---- finish ----
@@ -190,12 +182,7 @@ async function finish(terminated) {
     $("ivResultTitle").textContent = "Checking your answers...";
     if (terminated && qIndex < session.questions.length) answers.push({ id: session.questions[qIndex].id, text: $("ivAnswer").value.trim() });
     try {
-        const r = await fetch("/api/interview/submit", {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ sessionId: session.sessionId, answers, violations, terminated }),
-        });
-        const res = await r.json();
-        if (!r.ok) throw new Error(res.error);
+        const res = await SB.api("/api/interview/submit", { method: "POST", body: { sessionId: session.sessionId, answers, violations, terminated } });
         $("ivScore").textContent = res.score + "%";
         $("ivResultIcon").textContent = res.passed ? "🏆" : "💪";
         $("ivResultTitle").textContent = res.passed ? "Interview passed" : "Interview not passed";
@@ -207,4 +194,62 @@ async function finish(terminated) {
         $("ivResultTitle").textContent = "Could not submit";
         $("ivResultText").textContent = "Check that the server is running and reload. " + (e.message || "");
     }
+}
+
+
+// ---- face check: built-in detector, else MediaPipe from a CDN, else a simple camera-covered check ----
+const MP_VER = "0.10.14";
+const MP_BASE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@" + MP_VER;
+const MP_MODEL = "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
+
+function startFaceCheck() {
+    const chip = $("ivFaceState");
+    chip.textContent = "Loading face check...";
+    let detect;
+
+    const apply = (n) => {
+        chip.classList.toggle("bad", n !== 1);
+        if (n === 1) { faceMisses = 0; chip.textContent = "Face detected"; }
+        else if (n > 1) { chip.textContent = "More than one face"; flag("multiface", "more than one person is on camera."); }
+        else if (++faceMisses >= 3) { chip.textContent = "Face not visible"; flag("noface", "your face is not visible."); }
+    };
+
+    const brightness = () => {
+        const c = document.createElement("canvas"); c.width = 32; c.height = 24;
+        const ctx = c.getContext("2d");
+        return async (v) => {
+            ctx.drawImage(v, 0, 0, 32, 24);
+            const d = ctx.getImageData(0, 0, 32, 24).data;
+            let sum = 0;
+            for (let i = 0; i < d.length; i += 4) sum += (d[i] + d[i + 1] + d[i + 2]) / 3;
+            return sum / (d.length / 4) < 12 ? 0 : 1;
+        };
+    };
+
+    (async () => {
+        try {
+            if ("FaceDetector" in window) {
+                const det = new FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
+                detect = async (v) => (await det.detect(v)).length;
+            } else {
+                const mp = await import(MP_BASE + "/vision_bundle.mjs");
+                const vision = await mp.FilesetResolver.forVisionTasks(MP_BASE + "/wasm");
+                const make = (delegate) => mp.FaceDetector.createFromOptions(vision, {
+                    baseOptions: { modelAssetPath: MP_MODEL, delegate }, runningMode: "VIDEO", minDetectionConfidence: 0.5 });
+                let fd;
+                try { fd = await make("GPU"); } catch (e) { fd = await make("CPU"); }
+                detect = async (v) => fd.detectForVideo(v, performance.now()).detections.length;
+            }
+        } catch (e) {
+            console.warn("Face detector could not load:", e);
+            chip.textContent = "Face check could not load (are you online?). Only a covered camera is checked.";
+            detect = brightness();
+        }
+        if (ended) return;
+        faceTimer = setInterval(async () => {
+            const v = $("ivSelf");
+            if (ended || v.readyState < 2) return;
+            try { apply(await detect(v)); } catch (e) {}
+        }, 1500);
+    })();
 }

@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkillBridge Certificate</title>
     <link rel="stylesheet" href="style.css">
+    <script src="api.js"></script>
+    <style id="print-fit">
+        @page { size: A4 landscape; margin: 0; }
+        @media print {
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; width: 100% !important; height: 100% !important; overflow: hidden !important; }
+            .certificate-actions { display: none !important; }
+            .certificate-page { margin: 0 !important; padding: 0 !important; min-height: 0 !important; width: 100% !important; height: 100vh !important;
+                display: flex !important; align-items: center !important; justify-content: center !important; background: none !important; }
+            .certificate { width: var(--cert-w, 930px) !important; height: var(--cert-h, 790px) !important; max-width: none !important;
+                margin: 0 !important; box-shadow: none !important; zoom: var(--cert-s, 0.9);
+                break-inside: avoid !important; page-break-inside: avoid !important; }
+        }
+    </style>
+    <script src="auth.js"></script>
 </head>
 <body>
 
@@ -60,6 +75,8 @@
 
                 </div>
 
+                <div id="certBarcode" style="text-align:center;margin:8px 0;"></div>
+
                 <div class="certificate-brand">
                     ✦ SkillBridge ✦
                 </div>
@@ -79,7 +96,44 @@
 
     </div>
 
-    <script src="script.js"></script>
+    <script>
+async function loadMyCertificate() {
+    var $ = function (id) { return document.getElementById(id); };
+    if (!SB.requireLogin()) return;
+    var courseId = new URLSearchParams(location.search).get("course") || "";
+    var list = [];
+    try { list = await SB.api("/api/me/certificates"); } catch (e) { alert(e.message); return; }
+    var cert = list.find(function (c) { return c.courseId === courseId; }) || (!courseId && list[0]);
+    if (!cert) {
+        alert("No certificate found for this course yet. Finish every step first.");
+        location.href = "dashboard.html";
+        return;
+    }
+    $("certificateStudentName").textContent = cert.studentName;
+    $("certificateCourseName").textContent = cert.courseTitle;
+    $("certificateID").textContent = cert.code;
+    $("certificateDate").textContent = new Date(cert.issuedOn).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+    var box = $("certBarcode");
+    box.innerHTML = "";
+    var img = document.createElement("img");
+    img.src = cert.barcodeUrl; img.alt = "Certificate barcode " + cert.code;
+    img.style.cssText = "height:56px;max-width:260px;";
+    box.appendChild(img);
+}
+loadMyCertificate();
+</script>
 
+<script>
+window.addEventListener("beforeprint", function () {
+    var c = document.getElementById("certificate");
+    if (!c) return;
+    var w = c.offsetWidth, h = c.offsetHeight;
+    var scale = Math.min(1100 / w, 770 / h);
+    var r = document.documentElement.style;
+    r.setProperty("--cert-w", w + "px");
+    r.setProperty("--cert-h", h + "px");
+    r.setProperty("--cert-s", scale.toFixed(4));
+});
+</script>
 </body>
 </html>

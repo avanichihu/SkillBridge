@@ -1,0 +1,410 @@
+{
+  "settings": {
+    "moduleQuizPassMark": 60,
+    "finalPassMark": 60,
+    "hardMinPercent": 40,
+    "finalPerLevel": 5,
+    "interviewPassMark": 60,
+    "maxAttempts": 5,
+    "waitMinutes": 10,
+    "moduleQuizSize": 5
+  },
+  "modules": [
+    {
+      "id": "ux-m1",
+      "title": "Module 1: Design Foundations",
+      "lessons": [
+        {
+          "id": "ux-m1-l1",
+          "title": "UI vs UX",
+          "content": "UX (user experience) is how a product feels and works overall: is it easy, useful and enjoyable? UI (user interface) is the visual layer users touch: buttons, colours, typography and layout.\n\nA product can look beautiful (good UI) yet be confusing (bad UX). Great design needs both.\n\nKey idea: design for the people who will use it, not for yourself.",
+          "video": "https://www.youtube.com/embed/c9Wg6Cb_YlU"
+        },
+        {
+          "id": "ux-m1-l2",
+          "title": "User research and personas",
+          "content": "Research shows what users really need. Common methods are interviews, surveys, observation and usability testing, where real users try the product while you watch.\n\nA persona is a fictional but research-based profile of a typical user, with goals and frustrations, for example \"Riya, a busy student who wants quick revision notes\". Personas keep the team focused on real needs.",
+          "video": "https://www.youtube.com/embed/3Y1e9G5q5x0"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "UX stands for:",
+          "options": [
+            "Ultra eXtra",
+            "User eXchange",
+            "User eXperience",
+            "Unit eXpression"
+          ],
+          "correct": 2,
+          "explanation": "UX is user experience.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ux-m1-l1"
+        },
+        {
+          "question": "Buttons, colours and typography belong to:",
+          "options": [
+            "The database",
+            "UI",
+            "Hosting",
+            "Testing only"
+          ],
+          "correct": 1,
+          "explanation": "They are the visual interface.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ux-m1-l1"
+        },
+        {
+          "question": "A product that looks nice but is confusing has:",
+          "options": [
+            "Good UI, bad UX",
+            "Bad UI, good UX",
+            "Both good",
+            "Neither"
+          ],
+          "correct": 0,
+          "explanation": "Looks fine, works badly.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ux-m1-l1"
+        },
+        {
+          "question": "Usability testing means:",
+          "options": [
+            "Writing code",
+            "Printing designs",
+            "Choosing colours",
+            "Real users try the product while you observe"
+          ],
+          "correct": 3,
+          "explanation": "You watch real users.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ux-m1-l2"
+        },
+        {
+          "question": "A persona is:",
+          "options": [
+            "A customer's password",
+            "A colour palette",
+            "A research-based profile of a typical user",
+            "A font"
+          ],
+          "correct": 2,
+          "explanation": "It represents a typical user.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ux-m1-l2"
+        }
+      ]
+    },
+    {
+      "id": "ux-m2",
+      "title": "Module 2: Designing Screens",
+      "lessons": [
+        {
+          "id": "ux-m2-l1",
+          "title": "Wireframes and prototypes",
+          "content": "A wireframe is a simple, low-detail sketch of a screen's layout, showing where content and buttons go, without colours or images. A prototype is a clickable model that lets people try the flow before any code is written.\n\nFigma is a popular tool for both. Testing a prototype early is cheap; fixing problems after development is expensive.",
+          "video": "https://www.youtube.com/embed/4W4LvQ5x5x0"
+        },
+        {
+          "id": "ux-m2-l2",
+          "title": "Visual design and accessibility",
+          "content": "Good visual design uses contrast, hierarchy, consistent spacing and a limited colour palette. Proximity groups related items; larger or bolder items draw attention first.\n\nAccessibility means everyone can use your design, including people with visual, hearing or motor difficulties. Use enough colour contrast, readable text sizes and alt text for images, and do not rely on colour alone to convey meaning."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "A wireframe is:",
+          "options": [
+            "A finished design",
+            "A low-detail layout sketch",
+            "A database",
+            "Source code"
+          ],
+          "correct": 1,
+          "explanation": "It shows layout only.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ux-m2-l1"
+        },
+        {
+          "question": "A prototype is:",
+          "options": [
+            "A clickable model of the product",
+            "A colour",
+            "A bug report",
+            "A font"
+          ],
+          "correct": 0,
+          "explanation": "People can try the flow.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ux-m2-l1"
+        },
+        {
+          "question": "Why test a prototype early?",
+          "options": [
+            "The law requires it",
+            "It adds colours",
+            "It replaces research",
+            "Fixing problems is cheaper than after development"
+          ],
+          "correct": 3,
+          "explanation": "Early fixes cost less.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ux-m2-l1"
+        },
+        {
+          "question": "Colour contrast matters because it:",
+          "options": [
+            "Makes files smaller",
+            "Speeds loading",
+            "Keeps text readable",
+            "Is decoration"
+          ],
+          "correct": 2,
+          "explanation": "Low contrast is hard to read.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ux-m2-l2"
+        },
+        {
+          "question": "Alt text on images helps:",
+          "options": [
+            "Printing",
+            "Screen reader users",
+            "Colour choice",
+            "Server speed"
+          ],
+          "correct": 1,
+          "explanation": "It describes the image aloud.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ux-m2-l2"
+        }
+      ]
+    }
+  ],
+  "finalBank": [
+    {
+      "question": "Figma is mainly used for:",
+      "options": [
+        "Interface design and prototyping",
+        "Database management",
+        "Video editing",
+        "Server hosting"
+      ],
+      "correct": 0,
+      "explanation": "Figma is a design tool.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m2-l1",
+      "id": "ux-f-e1",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "UX means:",
+      "options": [
+        "Unit export",
+        "Ultra extra",
+        "User exchange",
+        "User experience"
+      ],
+      "correct": 3,
+      "explanation": "It is the user's overall experience.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m1-l1",
+      "id": "ux-f-e2",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "A persona represents:",
+      "options": [
+        "A password",
+        "A colour",
+        "A typical user",
+        "A server"
+      ],
+      "correct": 2,
+      "explanation": "It is based on research.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m1-l2",
+      "id": "ux-f-e3",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "A wireframe usually has:",
+      "options": [
+        "Final photos",
+        "No colours or images",
+        "Source code",
+        "Animations"
+      ],
+      "correct": 1,
+      "explanation": "It is a low-detail sketch.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m2-l1",
+      "id": "ux-f-e4",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which method watches real users try a product?",
+      "options": [
+        "Usability testing",
+        "Brainstorming alone",
+        "Coding",
+        "Printing"
+      ],
+      "correct": 0,
+      "explanation": "You observe real users.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m1-l2",
+      "id": "ux-f-e5",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which design principle groups related items together?",
+      "options": [
+        "Contrast",
+        "Randomness",
+        "Repetition only",
+        "Proximity"
+      ],
+      "correct": 3,
+      "explanation": "Close items look related.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m2-l2",
+      "id": "ux-f-m1",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Why is a clickable prototype useful?",
+      "options": [
+        "It replaces the code",
+        "It stores data",
+        "Users try the flow before development",
+        "It hosts the site"
+      ],
+      "correct": 2,
+      "explanation": "Problems show up early.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m2-l1",
+      "id": "ux-f-m2",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Which is UI rather than UX?",
+      "options": [
+        "The overall ease of the journey",
+        "Button colours and typography",
+        "User interviews",
+        "Usability findings"
+      ],
+      "correct": 1,
+      "explanation": "UI is the visual layer.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m1-l1",
+      "id": "ux-f-m3",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "White text on a light yellow background is a problem because of:",
+      "options": [
+        "Low contrast",
+        "High contrast",
+        "Large size",
+        "Alt text"
+      ],
+      "correct": 0,
+      "explanation": "It is hard to read.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m2-l2",
+      "id": "ux-f-m4",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Interviews and surveys are part of:",
+      "options": [
+        "Hosting",
+        "Compiling",
+        "Branding only",
+        "User research"
+      ],
+      "correct": 3,
+      "explanation": "They reveal user needs.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m1-l2",
+      "id": "ux-f-m5",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "A form shows errors only in red with no text. What is the accessibility issue?",
+      "options": [
+        "It is too long",
+        "It has contrast",
+        "It relies on colour alone",
+        "It has alt text"
+      ],
+      "correct": 2,
+      "explanation": "Colour-blind users may miss it.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m2-l2",
+      "id": "ux-f-h1",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which is the best reason to build a persona?",
+      "options": [
+        "To choose fonts",
+        "To keep decisions focused on real user needs",
+        "To write code faster",
+        "To reduce hosting costs"
+      ],
+      "correct": 1,
+      "explanation": "Personas guide decisions.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m1-l2",
+      "id": "ux-f-h2",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which pairing is correct?",
+      "options": [
+        "Wireframe: layout, Prototype: interaction",
+        "Wireframe: interaction, Prototype: layout",
+        "Wireframe: code, Prototype: database",
+        "Both are finished products"
+      ],
+      "correct": 0,
+      "explanation": "One sketches, one simulates.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m2-l1",
+      "id": "ux-f-h3",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "A beautiful app that users cannot navigate most clearly lacks:",
+      "options": [
+        "Good UI",
+        "Colours",
+        "Fonts",
+        "Good UX"
+      ],
+      "correct": 3,
+      "explanation": "Navigation is a UX problem.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m1-l1",
+      "id": "ux-f-h4",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which change helps hierarchy most?",
+      "options": [
+        "Using ten colours",
+        "Removing spacing",
+        "Making the main heading larger and bolder",
+        "Using identical sizes"
+      ],
+      "correct": 2,
+      "explanation": "Size and weight guide attention.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ux-m2-l2",
+      "id": "ux-f-h5",
+      "difficulty": "HARD"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const onboarding = require("./onboarding");
 
 const PORT = process.env.PORT || 3000;
 const FRONTEND = path.join(__dirname, "..", "frontend");
@@ -29,7 +30,9 @@ function body(req) {
 
 // ---------- AI interview (proctored) ----------
 const sessions = new Map();
-const QUESTION_COUNT = 5, PASS_SCORE = 60, MAX_VIOLATIONS = 3;
+const QUESTION_COUNT = 5, MAX_VIOLATIONS = 3;
+// Pass mark comes from the course settings (interviewPassMark), default 60.
+const passScoreFor = (courseId) => { const c = require("./curriculum").get(courseId); return (c && c.settings.interviewPassMark) || 60; };
 
 // Asks Claude and expects JSON back. Returns null when no API key is set or the call fails,
 // so the built-in fallback below is used instead. The key stays on the server.
@@ -68,11 +71,15 @@ function fallbackScore(q, text) {
 
 async function interviewApi(req, res, parts) {
   const [, , action, courseId] = parts;
+  const student = require("./auth").studentFromRequest(req);
+  if (!student) return send(res, 401, { error: "Please sign in first." });
+  const flow = require("./progressApi").service;
   const courses = read("courses.json");
 
   if (action === "questions" && req.method === "GET") {
     const course = courses[courseId];
     if (!course) return send(res, 404, { error: "Course not found" });
+    try { flow.assertInterviewAccess(student.id, courseId); } catch (e) { return send(res, e.status || 500, { error: e.message }); }
     let qs = null;
     const ai = await askClaude(
       `Write ${QUESTION_COUNT} short spoken interview questions for a student who just finished the course "${course.title}". ` +
@@ -82,7 +89,7 @@ async function interviewApi(req, res, parts) {
     const usedAI = !!qs;
     if (!qs) qs = fallbackQuestions(course);
     const sessionId = crypto.randomUUID();
-    sessions.set(sessionId, { courseId, qs, usedAI, started: Date.now() });
+    sessions.set(sessionId, { courseId, studentId: student.id, qs, usedAI, started: Date.now() });
     return send(res, 200, { sessionId, usedAI, questions: qs.map((q, i) => ({ id: i, text: q.text })), maxViolations: MAX_VIOLATIONS });
   }
 
@@ -90,7 +97,9 @@ async function interviewApi(req, res, parts) {
     const { sessionId, answers = [], violations = [], terminated = false } = await body(req);
     const s = sessions.get(sessionId);
     if (!s) return send(res, 400, { error: "Interview session expired. Please start again." });
+    if (s.studentId !== student.id) return send(res, 403, { error: "This interview session belongs to another student." });
     sessions.delete(sessionId);
+    const PASS_SCORE = passScoreFor(s.courseId);
     const texts = s.qs.map((_, i) => String((answers.find((a) => a.id === i) || {}).text || "").slice(0, 1500));
     let scores = null, feedback = "";
     if (s.usedAI) {
@@ -106,24 +115,18 @@ async function interviewApi(req, res, parts) {
     const answered = texts.filter((t) => t.split(/\s+/).filter(Boolean).length >= 5).length;
     const integrityOk = !terminated && violations.length < MAX_VIOLATIONS;
     const passed = integrityOk && answered >= QUESTION_COUNT - 1 && score >= PASS_SCORE;
-    const db = read("db.json");
-    db.interviews = db.interviews || {};
-    const old = db.interviews[s.courseId];
-    if (passed && !(old && old.passed)) {
-      db.interviews[s.courseId] = { passed: true, score, date: new Date().toISOString(),
-        certId: "SB-" + s.courseId.toUpperCase() + "-" + Date.now().toString().slice(-6), violations: violations.length };
-    } else if (!old) {
-      db.interviews[s.courseId] = { passed: false, score, date: new Date().toISOString(), violations: violations.length };
-    }
-    write("db.json", db);
     const reason = !integrityOk ? "The interview was stopped because of too many integrity warnings."
       : answered < QUESTION_COUNT - 1 ? "Please answer at least 4 of the 5 questions." : score < PASS_SCORE ? `You need ${PASS_SCORE}% to pass.` : "";
+    try {
+      flow.recordInterviewResult(student.id, s.courseId, { score, passed, feedback: feedback || reason, violations: violations.length });
+    } catch (e) { return send(res, e.status || 500, { error: e.message }); }
     return send(res, 200, { passed, score, scores, feedback, reason, violations: violations.length, usedAI: s.usedAI });
   }
 
   if (action === "status" && req.method === "GET") {
-    const db = read("db.json");
-    return send(res, 200, (db.interviews || {})[courseId] || { passed: false });
+    const p = flow.getProgress(student.id, courseId);
+    const iv = p.interview || { status: "LOCKED" };
+    return send(res, 200, { status: iv.status, passed: iv.result === "PASSED", score: iv.score, feedback: iv.feedback });
   }
   return send(res, 404, { error: "Not found" });
 }
@@ -132,6 +135,11 @@ async function api(req, res, url) {
   const parts = url.pathname.split("/").filter(Boolean); // ["api", ...]
   const [, resource, id] = parts;
   if (resource === "health") return send(res, 200, { status: "ok" });
+  if (await require("./progressApi").route(req, res, parts)) return;
+  if (await require("./certificatesApi").route(req, res, parts)) return;
+  if (["auth", "me", "onboarding"].includes(resource)) return onboarding.handle(req, res, parts, { send, body, read });
+  if (resource === "auth") return require("./auth").handle(req, res, parts);
+  if (resource === "curriculum") return require("./curriculum").handle(req, res, parts);
   if (resource === "interview") return interviewApi(req, res, parts);
   if (resource === "courses") {
     const courses = read("courses.json");
@@ -183,5 +191,8 @@ function serveStatic(res, url) {
 http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
   if (url.pathname.startsWith("/api/")) return api(req, res, url).catch(() => send(res, 500, { error: "Server error" }));
+  // The barcode links to /verify/CODE, which opens the public verification page
+  const v = url.pathname.match(/^\/verify\/([A-Za-z0-9-]+)\/?$/);
+  if (v) { res.writeHead(302, { Location: "/verify.html?code=" + encodeURIComponent(v[1]) }); return res.end(); }
   serveStatic(res, url);
 }).listen(PORT, () => console.log(`SkillBridge running at http://localhost:${PORT}`));

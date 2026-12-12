@@ -1,0 +1,846 @@
+{
+  "python": {
+    "settings": {
+      "moduleQuizPassMark": 60,
+      "finalPassMark": 60,
+      "hardMinPercent": 40,
+      "finalPerLevel": 5,
+      "interviewPassMark": 60,
+      "maxAttempts": 5,
+      "waitMinutes": 10,
+      "moduleQuizSize": 5
+    },
+    "modules": [
+      {
+        "id": "py-m1",
+        "title": "Module 1: Introduction to Python",
+        "lessons": [
+          {
+            "id": "py-m1-l1",
+            "title": "What is Python?",
+            "content": "Python is a high-level, beginner-friendly programming language. You write short, readable instructions and the computer runs them.\n\nWhere it is used: websites, data analysis, AI and machine learning, automation scripts, games and much more.\n\nWhy beginners like it: the code reads almost like English, it needs very little setup, and there is a huge community with free help.\n\nA first taste:\n\n    print('Hello, world!')\n\nThis one line tells Python to show the text Hello, world! on the screen.\n\nKey idea: a program is a list of instructions that Python follows from top to bottom.",
+            "video": "https://www.youtube.com/embed/kqtD5dpn9C8"
+          },
+          {
+            "id": "py-m1-l2",
+            "title": "Installing Python and your first program",
+            "content": "Step 1. Download Python from python.org/downloads and run the installer. On Windows, tick 'Add Python to PATH' before you click Install.\n\nStep 2. Check that it worked. Open a terminal (Terminal on Mac, Command Prompt on Windows) and type:\n\n    python3 --version\n\nOn Windows you may need 'python --version' instead. You should see something like Python 3.12.\n\nStep 3. Pick an editor. IDLE comes with Python. VS Code is a popular free choice.\n\nStep 4. Write your first program. Create a file called hello.py that contains:\n\n    print('Hello')\n\nStep 5. Run it from the terminal:\n\n    python3 hello.py\n\nYou should see Hello printed. If you get 'command not found', close and reopen the terminal, or reinstall and make sure Python is added to PATH.",
+            "video": ""
+          },
+          {
+            "id": "py-m1-l3",
+            "title": "Running code and writing comments",
+            "content": "Python files end with .py. You can run them in two ways:\n\n1. From the terminal: python3 filename.py\n2. Inside an editor such as VS Code or IDLE, using the Run button.\n\nPython also has an interactive mode. Type python3 in the terminal and you can try one line at a time. Type exit() to leave.\n\nComments: anything after # on a line is ignored by Python. Use comments to explain your code to people.\n\n    # This line is a comment\n    print('Hi')  # a comment at the end of a line\n\nGood habits: run your code often, read error messages from the bottom up, and write comments that explain why you did something, not just what.\n\nTry it: make a file with two print lines and one comment, then run it.",
+            "video": ""
+          }
+        ],
+        "quiz": [
+          {
+            "question": "Python is best described as:",
+            "options": [
+              "A hardware chip",
+              "A high-level programming language",
+              "A spreadsheet tool",
+              "A web browser"
+            ],
+            "correct": 1,
+            "explanation": "Python is a high-level, beginner-friendly language. You write readable instructions and the computer runs them.",
+            "trap": "A chip, a spreadsheet and a browser are hardware or tools. You cannot write programs in them the way you do in Python.",
+            "lesson": "py-m1-l1"
+          },
+          {
+            "question": "Which of these is NOT a common use of Python?",
+            "options": [
+              "Data analysis",
+              "Automation scripts",
+              "Building a physical CPU",
+              "Web back ends"
+            ],
+            "correct": 2,
+            "explanation": "Python is used for web, data, AI and automation. Designing physical chips is hardware work, not what Python is for.",
+            "trap": "Data analysis, automation and web back ends are all listed uses of Python in the lesson.",
+            "lesson": "py-m1-l1"
+          },
+          {
+            "question": "Which line prints Hello on the screen?",
+            "options": [
+              "echo('Hello')",
+              "print('Hello')",
+              "say Hello",
+              "show('Hello')"
+            ],
+            "correct": 1,
+            "explanation": "print() is Python's function for showing output.",
+            "trap": "echo, say and show are not Python output functions, so Python would raise an error.",
+            "lesson": "py-m1-l2"
+          },
+          {
+            "question": "What does the # symbol do in Python?",
+            "options": [
+              "Starts a comment Python ignores",
+              "Prints a number",
+              "Divides two numbers",
+              "Ends the program"
+            ],
+            "correct": 0,
+            "explanation": "Everything after # on a line is a comment. It explains the code to people and is skipped by Python.",
+            "trap": "# has no effect on numbers, division or stopping the program. Division uses / and // instead.",
+            "lesson": "py-m1-l3"
+          },
+          {
+            "question": "Python files normally end with:",
+            "options": [
+              ".pt",
+              ".py",
+              ".python",
+              ".pyt"
+            ],
+            "correct": 1,
+            "explanation": "Python source files use the .py extension.",
+            "trap": "The other endings are not recognised as Python files by editors or the python3 command.",
+            "lesson": "py-m1-l3"
+          },
+          {
+            "question": "Which command checks the installed Python version on a Mac?",
+            "options": [
+              "python3 --version",
+              "python3 --check",
+              "version python3",
+              "python3 -v-install"
+            ],
+            "correct": 0,
+            "explanation": "python3 --version prints the installed version, for example Python 3.12.",
+            "trap": "The other commands are not valid options, so the terminal reports an error.",
+            "lesson": "py-m1-l2"
+          },
+          {
+            "question": "On Windows, which installer option avoids 'command not found' errors?",
+            "options": [
+              "Tick Add Python to PATH",
+              "Install to a USB drive",
+              "Disable the terminal",
+              "Rename python.exe"
+            ],
+            "correct": 0,
+            "explanation": "Adding Python to PATH lets the terminal find the python command from any folder.",
+            "trap": "The other choices do not tell Windows where Python is, so the command still cannot be found.",
+            "lesson": "py-m1-l2"
+          },
+          {
+            "question": "How do you run a file called hello.py from the terminal?",
+            "options": [
+              "python3 hello.py",
+              "open hello.py",
+              "run hello",
+              "hello.py.exe"
+            ],
+            "correct": 0,
+            "explanation": "python3 followed by the file name runs the program.",
+            "trap": "open would only open the file in an editor, and run or .exe are not how Python programs are started.",
+            "lesson": "py-m1-l3"
+          },
+          {
+            "question": "In what order does Python run the lines of a simple program?",
+            "options": [
+              "Top to bottom",
+              "Bottom to top",
+              "Random order",
+              "Longest line first"
+            ],
+            "correct": 0,
+            "explanation": "A program is a list of instructions that Python follows from top to bottom.",
+            "trap": "Python never reorders lines by length or at random, which is why the order of your code matters.",
+            "lesson": "py-m1-l1"
+          },
+          {
+            "question": "Which mode lets you try one line of code at a time?",
+            "options": [
+              "Interactive mode",
+              "Compile mode",
+              "Hidden mode",
+              "Batch print mode"
+            ],
+            "correct": 0,
+            "explanation": "Typing python3 with no file opens interactive mode, where each line runs straight away. Type exit() to leave.",
+            "trap": "The other names are not Python modes.",
+            "lesson": "py-m1-l3"
+          }
+        ]
+      },
+      {
+        "id": "py-m2",
+        "title": "Module 2: Variables & Data Types",
+        "lessons": [
+          {
+            "id": "py-m2-l1",
+            "title": "Variables",
+            "content": "A variable is a name that stores a value so you can use it later.\n\n    name = 'Avani'\n    age = 20\n    print(name, age)\n\nThe = sign assigns the value on the right to the name on the left. It is not the same as ==, which compares two values.\n\nNaming rules:\n- Use letters, digits and underscores only.\n- A name cannot start with a digit or contain spaces.\n- Names are case-sensitive, so age and Age are different.\n- Use clear names such as total_price instead of tp.\n\nYou can change a variable at any time:\n\n    age = 21\n    print(age)   # shows 21",
+            "video": "https://www.youtube.com/embed/fWjsdhR3z3c"
+          },
+          {
+            "id": "py-m2-l2",
+            "title": "Numbers and strings",
+            "content": "Numbers: int is a whole number (7), float has a decimal point (3.5).\n\nOperators:\n    +  add        -  subtract\n    *  multiply   /  divide (gives a float)\n    // whole-number divide   %  remainder   ** power\n\n    print(7 // 2)   # 3\n    print(7 % 2)    # 1\n    print(2 ** 3)   # 8\n\nStrings are text inside quotes: 'hello' or \"hello\".\n\n    first = 'Ada'\n    last = 'Lovelace'\n    print(first + ' ' + last)     # joins strings\n    print(len(first))             # 3, the number of characters\n    print(f'Hi {first}, you are {20 + 1}')   # f-string\n\nAn f-string (f before the quote) lets you put variables and calculations inside { }.",
+            "video": ""
+          },
+          {
+            "id": "py-m2-l3",
+            "title": "Booleans and type conversion",
+            "content": "A Boolean has only two values: True or False. Comparisons produce Booleans:\n\n    print(5 > 3)     # True\n    print(5 == 3)    # False\n\nEvery value has a type. Check it with type():\n\n    print(type(10))      # int\n    print(type(2.5))     # float\n    print(type('hi'))    # str\n    print(type(True))    # bool\n\nType conversion changes a value from one type to another:\n\n    int('42')     # 42\n    float('3.5')  # 3.5\n    str(100)      # '100'\n\nImportant: input() always gives you a string, so convert it before doing maths:\n\n    age = int(input('Your age: '))\n    print(age + 1)",
+            "video": ""
+          }
+        ],
+        "quiz": [
+          {
+            "question": "Which symbol assigns a value to a variable?",
+            "options": [
+              "==",
+              "=",
+              "->",
+              ":"
+            ],
+            "correct": 1,
+            "explanation": "A single = stores the value on the right in the name on the left.",
+            "trap": "== compares two values, so using it for assignment does not store anything.",
+            "lesson": "py-m2-l1"
+          },
+          {
+            "question": "Which is a valid variable name?",
+            "options": [
+              "2score",
+              "total_price",
+              "my score",
+              "total-price"
+            ],
+            "correct": 1,
+            "explanation": "Names may use letters, digits and underscores, and cannot start with a digit.",
+            "trap": "2score starts with a digit, and spaces or hyphens are not allowed in names.",
+            "lesson": "py-m2-l1"
+          },
+          {
+            "question": "Are age and Age the same variable?",
+            "options": [
+              "Yes",
+              "No, names are case-sensitive",
+              "Only inside print",
+              "Only inside functions"
+            ],
+            "correct": 1,
+            "explanation": "Python treats upper and lower case as different, so age and Age are two variables.",
+            "trap": "Python never ignores case in names, whether inside print or anywhere else.",
+            "lesson": "py-m2-l1"
+          },
+          {
+            "question": "What does print(7 // 2) show?",
+            "options": [
+              "3.5",
+              "3",
+              "4",
+              "1"
+            ],
+            "correct": 1,
+            "explanation": "// is whole-number division. 7 divided by 2 is 3 with a remainder, so the result is 3.",
+            "trap": "3.5 comes from normal division with /, and // never rounds up, so 4 is wrong too.",
+            "lesson": "py-m2-l2"
+          },
+          {
+            "question": "What does print(7 % 2) show?",
+            "options": [
+              "1",
+              "3",
+              "3.5",
+              "0"
+            ],
+            "correct": 0,
+            "explanation": "% gives the remainder. 7 divided by 2 leaves 1.",
+            "trap": "3 is the whole-number part and 3.5 is the decimal result, but % only returns what is left over.",
+            "lesson": "py-m2-l2"
+          },
+          {
+            "question": "What is 2 ** 3?",
+            "options": [
+              "6",
+              "5",
+              "8",
+              "9"
+            ],
+            "correct": 2,
+            "explanation": "** is the power operator, so 2 ** 3 means 2 x 2 x 2 = 8.",
+            "trap": "6 is 2 times 3 and 5 is 2 plus 3. ** is not multiplication or addition.",
+            "lesson": "py-m2-l2"
+          },
+          {
+            "question": "What does 'Ada' + ' ' + 'Lovelace' produce?",
+            "options": [
+              "Ada Lovelace",
+              "AdaLovelace",
+              "Ada + Lovelace",
+              "An error"
+            ],
+            "correct": 0,
+            "explanation": "+ joins strings together. The middle string is a single space, so the result is Ada Lovelace.",
+            "trap": "Without the space string you would get AdaLovelace, and joining strings with + is allowed, so there is no error.",
+            "lesson": "py-m2-l2"
+          },
+          {
+            "question": "Which data type stores True or False?",
+            "options": [
+              "str",
+              "int",
+              "bool",
+              "float"
+            ],
+            "correct": 2,
+            "explanation": "bool (Boolean) has exactly two values, True and False.",
+            "trap": "str is text, int is whole numbers and float is decimals.",
+            "lesson": "py-m2-l3"
+          },
+          {
+            "question": "What does type(2.5) report?",
+            "options": [
+              "<class 'int'>",
+              "<class 'float'>",
+              "<class 'str'>",
+              "<class 'bool'>"
+            ],
+            "correct": 1,
+            "explanation": "A number with a decimal point is a float.",
+            "trap": "int is for whole numbers only, and 2.5 is not text or True/False.",
+            "lesson": "py-m2-l3"
+          },
+          {
+            "question": "What type does input() always give you?",
+            "options": [
+              "int",
+              "float",
+              "str",
+              "bool"
+            ],
+            "correct": 2,
+            "explanation": "input() always returns text (str), even if the user types digits. Convert it with int() or float() before doing maths.",
+            "trap": "Even when someone types 20, Python gives the text '20', not the number 20.",
+            "lesson": "py-m2-l3"
+          }
+        ]
+      },
+      {
+        "id": "py-m3",
+        "title": "Module 3: Conditions & Loops",
+        "lessons": [
+          {
+            "id": "py-m3-l1",
+            "title": "if, elif and else",
+            "content": "Conditions let your program choose what to do.\n\n    marks = 72\n    if marks >= 90:\n        print('Grade A')\n    elif marks >= 60:\n        print('Grade B')\n    else:\n        print('Try again')\n\nHow it works: Python checks each condition from the top and runs only the first block that is True. else runs when none of them are.\n\nIndentation matters. The lines inside a block must be indented by the same amount (usually 4 spaces), and the line before them ends with a colon.\n\nCombine conditions with and, or, not:\n\n    if age >= 18 and has_id:\n        print('Allowed')",
+            "video": "https://www.youtube.com/embed/6iF8Xb7Z3wQ"
+          },
+          {
+            "id": "py-m3-l2",
+            "title": "for loops",
+            "content": "A for loop repeats code once for each item in a sequence.\n\n    for i in range(5):\n        print(i)        # 0 1 2 3 4\n\nrange(5) gives the numbers 0 to 4. You can also give a start and a step:\n\n    range(1, 6)      # 1 2 3 4 5\n    range(2, 10, 2)  # 2 4 6 8\n\nLoop over text or a list:\n\n    for letter in 'cat':\n        print(letter)\n\n    for fruit in ['apple', 'mango']:\n        print(fruit)\n\nTip: the indented lines under for are the loop body. Everything in it runs on every pass.",
+            "video": ""
+          },
+          {
+            "id": "py-m3-l3",
+            "title": "while loops and break",
+            "content": "A while loop repeats as long as its condition is True.\n\n    count = 1\n    while count <= 3:\n        print(count)\n        count = count + 1\n\nThis prints 1, 2, 3. If you forget to change count, the condition never becomes False and the loop runs forever (an infinite loop). Press Ctrl+C in the terminal to stop it.\n\nbreak leaves the loop immediately:\n\n    while True:\n        word = input('Type quit to stop: ')\n        if word == 'quit':\n            break\n\ncontinue skips the rest of the current pass and goes to the next one.\n\nRule of thumb: use for when you know how many times to repeat, and while when you repeat until something happens.",
+            "video": ""
+          }
+        ],
+        "quiz": [
+          {
+            "question": "What does elif do?",
+            "options": [
+              "Checks another condition if the earlier ones were False",
+              "Ends the loop",
+              "Defines a function",
+              "Imports a module"
+            ],
+            "correct": 0,
+            "explanation": "elif means else-if. It is checked only when the conditions above it were False.",
+            "trap": "Ending loops, defining functions and importing are done with other keywords (break, def, import).",
+            "lesson": "py-m3-l1"
+          },
+          {
+            "question": "With marks = 72, which branch runs: if marks >= 90, elif marks >= 60, else?",
+            "options": [
+              "The if branch",
+              "The elif branch",
+              "The else branch",
+              "All branches"
+            ],
+            "correct": 1,
+            "explanation": "72 is not >= 90, so the if is skipped. 72 is >= 60, so the elif runs and the else is skipped.",
+            "trap": "Python runs only the first branch that is True, never all of them.",
+            "lesson": "py-m3-l1"
+          },
+          {
+            "question": "What must the first line of an if statement end with?",
+            "options": [
+              "A semicolon",
+              "A colon",
+              "A period",
+              "Nothing"
+            ],
+            "correct": 1,
+            "explanation": "The condition line ends with a colon, and the block under it is indented.",
+            "trap": "Python does not use semicolons or periods here, and leaving the colon out causes a syntax error.",
+            "lesson": "py-m3-l1"
+          },
+          {
+            "question": "Which keywords combine conditions?",
+            "options": [
+              "and, or, not",
+              "plus, minus",
+              "join, split",
+              "also, then"
+            ],
+            "correct": 0,
+            "explanation": "and, or and not combine or reverse conditions, for example age >= 18 and has_id.",
+            "trap": "plus and minus are not keywords, and join and split are string tools, not condition keywords.",
+            "lesson": "py-m3-l1"
+          },
+          {
+            "question": "What numbers does range(5) give?",
+            "options": [
+              "1 to 5",
+              "0 to 4",
+              "0 to 5",
+              "5 only"
+            ],
+            "correct": 1,
+            "explanation": "range(5) starts at 0 and stops before 5, so you get 0, 1, 2, 3, 4.",
+            "trap": "range never includes its end value and it starts from 0 unless you give a start.",
+            "lesson": "py-m3-l2"
+          },
+          {
+            "question": "What does range(2, 10, 2) give?",
+            "options": [
+              "2 4 6 8",
+              "2 4 6 8 10",
+              "2 3 4 5",
+              "4 6 8 10"
+            ],
+            "correct": 0,
+            "explanation": "It starts at 2, steps by 2 and stops before 10: 2, 4, 6, 8.",
+            "trap": "The end value 10 is excluded, and the start value 2 is included.",
+            "lesson": "py-m3-l2"
+          },
+          {
+            "question": "How many times does for letter in 'cat' run its loop body?",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "correct": 2,
+            "explanation": "The loop runs once per character. 'cat' has 3 characters.",
+            "trap": "A for loop over text visits every character, not just the first or the word as a whole.",
+            "lesson": "py-m3-l2"
+          },
+          {
+            "question": "A while loop repeats:",
+            "options": [
+              "10 times, always",
+              "As long as its condition is True",
+              "Never",
+              "Exactly once"
+            ],
+            "correct": 1,
+            "explanation": "A while loop keeps running while its condition stays True.",
+            "trap": "It has no fixed count. The number of passes depends on the condition.",
+            "lesson": "py-m3-l3"
+          },
+          {
+            "question": "What does break do inside a loop?",
+            "options": [
+              "Skips to the next pass",
+              "Leaves the loop immediately",
+              "Pauses for one second",
+              "Restarts the loop"
+            ],
+            "correct": 1,
+            "explanation": "break stops the loop straight away and the program continues after it.",
+            "trap": "Skipping to the next pass is what continue does, not break.",
+            "lesson": "py-m3-l3"
+          },
+          {
+            "question": "A while loop whose condition never becomes False is called:",
+            "options": [
+              "A comment",
+              "An infinite loop",
+              "A syntax error",
+              "Type conversion"
+            ],
+            "correct": 1,
+            "explanation": "It keeps running forever. Press Ctrl+C in the terminal to stop it.",
+            "trap": "The code is valid, so it is not a syntax error. It simply never ends.",
+            "lesson": "py-m3-l3"
+          }
+        ]
+      }
+    ],
+    "finalBank": [
+      {
+        "question": "Which function displays output?",
+        "options": [
+          "print()",
+          "input()",
+          "len()",
+          "type()"
+        ],
+        "correct": 0,
+        "explanation": "print() shows output on the screen.",
+        "trap": "input() reads text, len() counts items and type() reports a type.",
+        "lesson": "py-m1-l2",
+        "id": "py-f-e1",
+        "difficulty": "EASY"
+      },
+      {
+        "question": "Which symbol assigns a value to a variable?",
+        "options": [
+          "=",
+          "==",
+          "!=",
+          "=>"
+        ],
+        "correct": 0,
+        "explanation": "A single = stores a value in a name.",
+        "trap": "== and != compare values, and => is not a Python operator.",
+        "lesson": "py-m2-l1",
+        "id": "py-f-e2",
+        "difficulty": "EASY"
+      },
+      {
+        "question": "Which type stores whole numbers?",
+        "options": [
+          "int",
+          "str",
+          "float",
+          "bool"
+        ],
+        "correct": 0,
+        "explanation": "int holds whole numbers such as 7.",
+        "trap": "float has decimals, str is text and bool is True/False.",
+        "lesson": "py-m2-l2",
+        "id": "py-f-e3",
+        "difficulty": "EASY"
+      },
+      {
+        "question": "Which character starts a comment?",
+        "options": [
+          "//",
+          "#",
+          "--",
+          "/*"
+        ],
+        "correct": 1,
+        "explanation": "# starts a comment that Python ignores.",
+        "trap": "// , -- and /* are comment styles in other languages, not Python.",
+        "lesson": "py-m1-l3",
+        "id": "py-f-e4",
+        "difficulty": "EASY"
+      },
+      {
+        "question": "Python files normally end with:",
+        "options": [
+          ".py",
+          ".pt",
+          ".pyt",
+          ".txt"
+        ],
+        "correct": 0,
+        "explanation": "The .py extension marks a Python file.",
+        "trap": "The other endings are not used for Python programs.",
+        "lesson": "py-m1-l3",
+        "id": "py-f-e5",
+        "difficulty": "EASY"
+      },
+      {
+        "question": "Which type holds True or False?",
+        "options": [
+          "bool",
+          "int",
+          "str",
+          "float"
+        ],
+        "correct": 0,
+        "explanation": "bool has the two values True and False.",
+        "trap": "int, str and float hold numbers and text.",
+        "lesson": "py-m2-l3",
+        "id": "py-f-e6",
+        "difficulty": "EASY"
+      },
+      {
+        "question": "Which keyword starts a loop over a sequence?",
+        "options": [
+          "for",
+          "loop",
+          "repeat",
+          "each"
+        ],
+        "correct": 0,
+        "explanation": "for loops over each item in a sequence.",
+        "trap": "loop, repeat and each are not Python keywords.",
+        "lesson": "py-m3-l2",
+        "id": "py-f-e7",
+        "difficulty": "EASY"
+      },
+      {
+        "question": "What does print(2 + 3) show?",
+        "options": [
+          "23",
+          "5",
+          "2 + 3",
+          "Error"
+        ],
+        "correct": 1,
+        "explanation": "With numbers, + adds them, so the result is 5.",
+        "trap": "23 would only appear if both were strings, and the code is valid so there is no error.",
+        "lesson": "py-m2-l2",
+        "id": "py-f-e8",
+        "difficulty": "EASY"
+      },
+      {
+        "question": "What does 7 % 2 give?",
+        "options": [
+          "3",
+          "1",
+          "3.5",
+          "0"
+        ],
+        "correct": 1,
+        "explanation": "% returns the remainder: 7 divided by 2 leaves 1.",
+        "trap": "3 and 3.5 are division results, not the remainder.",
+        "lesson": "py-m2-l2",
+        "id": "py-f-m1",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "question": "What does len('python') return?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "Error"
+        ],
+        "correct": 1,
+        "explanation": "'python' has 6 characters.",
+        "trap": "Count each letter: p, y, t, h, o, n. That is 6.",
+        "lesson": "py-m2-l2",
+        "id": "py-f-m2",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "question": "Which converts the text '42' into a number?",
+        "options": [
+          "int('42')",
+          "str('42')",
+          "bool('42')",
+          "text('42')"
+        ],
+        "correct": 0,
+        "explanation": "int() converts text such as '42' to the whole number 42.",
+        "trap": "str() makes text, bool() makes True/False and text() does not exist.",
+        "lesson": "py-m2-l3",
+        "id": "py-f-m3",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "question": "What does range(1, 6) produce?",
+        "options": [
+          "1 2 3 4 5",
+          "1 to 6",
+          "0 to 5",
+          "2 to 5"
+        ],
+        "correct": 0,
+        "explanation": "It starts at 1 and stops before 6.",
+        "trap": "The end value is excluded, and it starts at 1 because a start was given.",
+        "lesson": "py-m3-l2",
+        "id": "py-f-m4",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "question": "Which keyword checks another condition after an if?",
+        "options": [
+          "elif",
+          "else if",
+          "elseif",
+          "then"
+        ],
+        "correct": 0,
+        "explanation": "elif is the Python keyword for else-if.",
+        "trap": "else if, elseif and then are not valid Python.",
+        "lesson": "py-m3-l1",
+        "id": "py-f-m5",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "question": "What does break do inside a loop?",
+        "options": [
+          "Skips one pass",
+          "Leaves the loop",
+          "Restarts it",
+          "Prints a message"
+        ],
+        "correct": 1,
+        "explanation": "break exits the loop immediately.",
+        "trap": "Skipping one pass is continue, not break.",
+        "lesson": "py-m3-l3",
+        "id": "py-f-m6",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "question": "With x = 5, what does print(x > 3) show?",
+        "options": [
+          "5",
+          "3",
+          "True",
+          "False"
+        ],
+        "correct": 2,
+        "explanation": "5 is greater than 3, so the comparison gives True.",
+        "trap": "A comparison returns a Boolean, not the numbers themselves.",
+        "lesson": "py-m2-l3",
+        "id": "py-f-m7",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "question": "With name = 'Ava', which line prints Hi Ava?",
+        "options": [
+          "print(f'Hi {name}')",
+          "print('Hi {name}')",
+          "print(f'Hi name')",
+          "print Hi name"
+        ],
+        "correct": 0,
+        "explanation": "An f-string puts the value of name inside { }.",
+        "trap": "Without the f the braces are printed as text, and without { } the word name is printed literally.",
+        "lesson": "py-m2-l2",
+        "id": "py-f-m8",
+        "difficulty": "MEDIUM"
+      },
+      {
+        "question": "What does print(type(3.0)) show?",
+        "options": [
+          "<class 'int'>",
+          "<class 'float'>",
+          "<class 'str'>",
+          "<class 'bool'>"
+        ],
+        "correct": 1,
+        "explanation": "3.0 has a decimal point, so it is a float even though the value is whole.",
+        "trap": "The decimal point decides the type, not the value.",
+        "lesson": "py-m2-l3",
+        "id": "py-f-h1",
+        "difficulty": "HARD"
+      },
+      {
+        "question": "What does print('5' + '5') show?",
+        "options": [
+          "10",
+          "55",
+          "Error",
+          "5 5"
+        ],
+        "correct": 1,
+        "explanation": "Both values are strings, so + joins them into 55.",
+        "trap": "Adding needs numbers. Quotes make these text, and joining text is allowed so there is no error.",
+        "lesson": "py-m2-l2",
+        "id": "py-f-h2",
+        "difficulty": "HARD"
+      },
+      {
+        "question": "What does for i in range(2, 8, 2): print(i) print?",
+        "options": [
+          "2 4 6",
+          "2 4 6 8",
+          "2 3 4 5 6 7",
+          "4 6 8"
+        ],
+        "correct": 0,
+        "explanation": "It starts at 2, steps by 2 and stops before 8: 2, 4, 6.",
+        "trap": "8 is the end value, so it is excluded, and the step is 2, not 1.",
+        "lesson": "py-m3-l2",
+        "id": "py-f-h3",
+        "difficulty": "HARD"
+      },
+      {
+        "question": "A user types 20 into age = input('Age: '). What happens with age + 1?",
+        "options": [
+          "It shows 21",
+          "An error, because age is text",
+          "It shows 201",
+          "It shows 20"
+        ],
+        "correct": 1,
+        "explanation": "input() gives text, and text plus a number raises an error. Use int(age) + 1.",
+        "trap": "Python does not convert automatically, so you never get 21 without int().",
+        "lesson": "py-m2-l3",
+        "id": "py-f-h4",
+        "difficulty": "HARD"
+      },
+      {
+        "question": "count = 1, then while count <= 3: print(count); count = count + 1. How many numbers print?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "It never stops"
+        ],
+        "correct": 1,
+        "explanation": "It prints 1, 2 and 3. Then count becomes 4 and the condition is False.",
+        "trap": "count changes each pass, so the loop does end, and 4 is never printed.",
+        "lesson": "py-m3-l3",
+        "id": "py-f-h5",
+        "difficulty": "HARD"
+      },
+      {
+        "question": "What does print(7 // 2 + 7 % 2) show?",
+        "options": [
+          "4",
+          "3",
+          "4.5",
+          "5"
+        ],
+        "correct": 0,
+        "explanation": "7 // 2 is 3 and 7 % 2 is 1, and 3 + 1 = 4.",
+        "trap": "Mixing up // and % is the usual mistake. // gives 3, % gives 1.",
+        "lesson": "py-m2-l2",
+        "id": "py-f-h6",
+        "difficulty": "HARD"
+      },
+      {
+        "question": "x = 10. if x > 5: print('A') elif x > 8: print('B') else: print('C'). What prints?",
+        "options": [
+          "A",
+          "B",
+          "AB",
+          "C"
+        ],
+        "correct": 0,
+        "explanation": "x > 5 is True, so A prints and the elif is never checked.",
+        "trap": "Only the first True branch runs, even though x > 8 is also True.",
+        "lesson": "py-m3-l1",
+        "id": "py-f-h7",
+        "difficulty": "HARD"
+      },
+      {
+        "question": "What does print(10 / 4) show?",
+        "options": [
+          "2",
+          "2.5",
+          "2.0",
+          "2.25"
+        ],
+        "correct": 1,
+        "explanation": "/ is normal division and always gives a float, so 10 / 4 is 2.5.",
+        "trap": "Whole-number division is //, which would give 2. A single / keeps the decimals.",
+        "lesson": "py-m2-l2",
+        "id": "py-f-h8",
+        "difficulty": "HARD"
+      }
+    ]
+  }
+}

@@ -1,0 +1,844 @@
+{
+  "settings": {
+    "moduleQuizPassMark": 60,
+    "finalPassMark": 60,
+    "hardMinPercent": 40,
+    "finalPerLevel": 5,
+    "interviewPassMark": 60,
+    "maxAttempts": 5,
+    "waitMinutes": 10,
+    "moduleQuizSize": 5
+  },
+  "modules": [
+    {
+      "id": "web-m1",
+      "title": "Module 1: HTML Basics",
+      "lessons": [
+        {
+          "id": "web-m1-l1",
+          "title": "How the web works and HTML structure",
+          "content": "HTML (HyperText Markup Language) describes the structure of a web page. Your browser reads an HTML file and draws the page.\n\nEvery page has the same skeleton:\n\n    <!DOCTYPE html>\n    <html>\n      <head>\n        <title>My page</title>\n      </head>\n      <body>\n        <h1>Hello</h1>\n      </body>\n    </html>\n\n- <!DOCTYPE html> tells the browser this is modern HTML5.\n- <head> holds information about the page, such as the title shown on the browser tab.\n- <body> holds everything visible on the page.\n\nTags usually come in pairs: an opening tag <p> and a closing tag </p>. Save the file as index.html and open it in a browser to see it.",
+          "video": ""
+        },
+        {
+          "id": "web-m1-l2",
+          "title": "Text, links and images",
+          "content": "Headings run from <h1> (largest) to <h6> (smallest). Use <p> for paragraphs.\n\n    <h1>My site</h1>\n    <p>Welcome to my page.</p>\n\nLinks use the <a> tag. The href attribute holds the address:\n\n    <a href=\"https://example.com\">Visit Example</a>\n\nImages use <img>. It has no closing tag:\n\n    <img src=\"cat.jpg\" alt=\"A sleeping cat\">\n\nThe alt text describes the picture. It is shown if the image cannot load and is read aloud by screen readers, so always write it.\n\nAttributes such as href, src and alt go inside the opening tag as name=\"value\".",
+          "video": ""
+        },
+        {
+          "id": "web-m1-l3",
+          "title": "Lists and semantic tags",
+          "content": "Lists: <ul> makes a bulleted (unordered) list, <ol> makes a numbered (ordered) list. Each item is an <li>.\n\n    <ul>\n      <li>HTML</li>\n      <li>CSS</li>\n    </ul>\n\nSemantic tags describe the role of a part of the page, which helps search engines and screen readers:\n\n    <header>  top of the page or section\n    <nav>     navigation links\n    <main>    the main content\n    <footer>  bottom of the page\n\nUse these instead of a plain <div> when a meaningful tag exists.",
+          "video": ""
+        }
+      ],
+      "quiz": [
+        {
+          "question": "HTML stands for:",
+          "options": [
+            "HyperText Markup Language",
+            "High Tech Modern Language",
+            "Hyperlink Text Mode Language",
+            "Home Tool Markup List"
+          ],
+          "correct": 0,
+          "explanation": "HTML is the markup language that describes the structure of a web page.",
+          "trap": "The other expansions are not real. HTML is markup, not a programming language.",
+          "lesson": "web-m1-l1"
+        },
+        {
+          "question": "Which tag holds everything visible on the page?",
+          "options": [
+            "<head>",
+            "<body>",
+            "<title>",
+            "<meta>"
+          ],
+          "correct": 1,
+          "explanation": "<body> contains the visible content. <head> holds information about the page.",
+          "trap": "<head>, <title> and <meta> describe the page but are not shown as page content.",
+          "lesson": "web-m1-l1"
+        },
+        {
+          "question": "Which tag makes the largest heading?",
+          "options": [
+            "<h6>",
+            "<head>",
+            "<h1>",
+            "<big>"
+          ],
+          "correct": 2,
+          "explanation": "<h1> is the top-level and largest heading.",
+          "trap": "<h6> is the smallest, and <head> is not a heading at all.",
+          "lesson": "web-m1-l2"
+        },
+        {
+          "question": "Which attribute holds the address of a link?",
+          "options": [
+            "src",
+            "href",
+            "alt",
+            "link"
+          ],
+          "correct": 1,
+          "explanation": "href gives the destination of an <a> link.",
+          "trap": "src is for images and scripts, and alt describes an image.",
+          "lesson": "web-m1-l2"
+        },
+        {
+          "question": "Which tag shows an image?",
+          "options": [
+            "<image>",
+            "<pic>",
+            "<img>",
+            "<src>"
+          ],
+          "correct": 2,
+          "explanation": "<img> displays an image and has no closing tag.",
+          "trap": "<image>, <pic> and <src> are not valid HTML tags for pictures.",
+          "lesson": "web-m1-l2"
+        },
+        {
+          "question": "What is the alt attribute of an image for?",
+          "options": [
+            "Setting its size",
+            "A text description for when it cannot load and for screen readers",
+            "Linking it to a page",
+            "Adding a border"
+          ],
+          "correct": 1,
+          "explanation": "alt text describes the image to people who cannot see it and appears if the file fails to load.",
+          "trap": "Size, links and borders use other attributes or CSS.",
+          "lesson": "web-m1-l2"
+        },
+        {
+          "question": "Which tag creates a bulleted list?",
+          "options": [
+            "<ol>",
+            "<li>",
+            "<ul>",
+            "<list>"
+          ],
+          "correct": 2,
+          "explanation": "<ul> is an unordered (bulleted) list.",
+          "trap": "<ol> is numbered, <li> is a single item inside a list, and <list> does not exist.",
+          "lesson": "web-m1-l3"
+        },
+        {
+          "question": "Which tag creates a paragraph?",
+          "options": [
+            "<para>",
+            "<p>",
+            "<text>",
+            "<pg>"
+          ],
+          "correct": 1,
+          "explanation": "<p> is the paragraph tag.",
+          "trap": "The other names are not HTML tags.",
+          "lesson": "web-m1-l2"
+        },
+        {
+          "question": "What goes on the very first line of an HTML5 page?",
+          "options": [
+            "<html>",
+            "<head>",
+            "<!DOCTYPE html>",
+            "<start>"
+          ],
+          "correct": 2,
+          "explanation": "<!DOCTYPE html> tells the browser to use modern HTML5.",
+          "trap": "<html> comes after it, and <start> does not exist.",
+          "lesson": "web-m1-l1"
+        },
+        {
+          "question": "Which tag is meant for a block of navigation links?",
+          "options": [
+            "<nav>",
+            "<div>",
+            "<aside>",
+            "<section>"
+          ],
+          "correct": 0,
+          "explanation": "<nav> is the semantic tag for navigation links.",
+          "trap": "<div> has no meaning, which is why semantic tags are better here.",
+          "lesson": "web-m1-l3"
+        }
+      ]
+    },
+    {
+      "id": "web-m2",
+      "title": "Module 2: CSS Styling",
+      "lessons": [
+        {
+          "id": "web-m2-l1",
+          "title": "Selectors and colors",
+          "content": "CSS (Cascading Style Sheets) controls how HTML looks. A rule has a selector and declarations:\n\n    p {\n      color: navy;\n      background-color: #f0f0f0;\n    }\n\nSelectors:\n- p selects every <p> element.\n- .card selects elements with class=\"card\".\n- #menu selects the element with id=\"menu\".\n\nColors can be names (red), hex codes (#ff0000) or rgb(255, 0, 0). color changes text; background-color changes the background.\n\nLink a stylesheet in the <head>:\n\n    <link rel=\"stylesheet\" href=\"style.css\">",
+          "video": ""
+        },
+        {
+          "id": "web-m2-l2",
+          "title": "Box model and spacing",
+          "content": "Every element is a box made of four layers, from the inside out: content, padding, border, margin.\n\n    .box {\n      width: 200px;\n      padding: 20px;   /* space inside the border */\n      border: 5px solid black;\n      margin: 30px;    /* space outside the border */\n    }\n\nPadding pushes the content away from the border. Margin pushes other elements away from the box.\n\nBy default, width covers only the content, so the real width here is 200 + 20 + 20 + 5 + 5 = 250px. Adding box-sizing: border-box makes width include padding and border.",
+          "video": ""
+        },
+        {
+          "id": "web-m2-l3",
+          "title": "Flexbox layout",
+          "content": "Flexbox lines items up in a row or column. Turn it on for the parent container:\n\n    .row {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      gap: 16px;\n    }\n\n- display: flex puts the children side by side.\n- justify-content spaces them along the main axis (center, space-between, space-around).\n- align-items aligns them on the other axis.\n- flex-direction: column stacks them vertically.\n\nflex-wrap: wrap lets items move to the next line when the space runs out.",
+          "video": ""
+        }
+      ],
+      "quiz": [
+        {
+          "question": "CSS stands for:",
+          "options": [
+            "Cascading Style Sheets",
+            "Computer Style Syntax",
+            "Creative Sheet System",
+            "Colorful Style Sheets"
+          ],
+          "correct": 0,
+          "explanation": "CSS means Cascading Style Sheets and controls how a page looks.",
+          "trap": "The other expansions are made up.",
+          "lesson": "web-m2-l1"
+        },
+        {
+          "question": "Which selector targets elements with class=\"card\"?",
+          "options": [
+            "#card",
+            "card",
+            "*card",
+            ".card"
+          ],
+          "correct": 3,
+          "explanation": "A dot selects a class, so .card matches class=\"card\".",
+          "trap": "# selects an id, and a bare word selects a tag name.",
+          "lesson": "web-m2-l1"
+        },
+        {
+          "question": "Which selector targets the element with id=\"menu\"?",
+          "options": [
+            "#menu",
+            ".menu",
+            "menu()",
+            "@menu"
+          ],
+          "correct": 0,
+          "explanation": "A # selects an id.",
+          "trap": ". selects a class, and the other forms are not selectors.",
+          "lesson": "web-m2-l1"
+        },
+        {
+          "question": "Which property changes the text color?",
+          "options": [
+            "font-color",
+            "text-style",
+            "color",
+            "foreground"
+          ],
+          "correct": 2,
+          "explanation": "color sets the text color.",
+          "trap": "font-color, text-style and foreground are not CSS properties.",
+          "lesson": "web-m2-l1"
+        },
+        {
+          "question": "Which property sets the background color?",
+          "options": [
+            "bg",
+            "background-color",
+            "back-color",
+            "color-background"
+          ],
+          "correct": 1,
+          "explanation": "background-color sets the background.",
+          "trap": "The other names do not exist in CSS.",
+          "lesson": "web-m2-l1"
+        },
+        {
+          "question": "From the inside out, the box model layers are:",
+          "options": [
+            "margin, border, padding, content",
+            "content, padding, border, margin",
+            "content, border, padding, margin",
+            "padding, content, margin, border"
+          ],
+          "correct": 1,
+          "explanation": "Content is in the middle, then padding, then the border, then the margin outside.",
+          "trap": "Padding is always inside the border and margin is always outside it.",
+          "lesson": "web-m2-l2"
+        },
+        {
+          "question": "Which property adds space INSIDE an element's border?",
+          "options": [
+            "margin",
+            "padding",
+            "gap",
+            "spacing"
+          ],
+          "correct": 1,
+          "explanation": "padding is the space between the content and the border.",
+          "trap": "margin is outside the border.",
+          "lesson": "web-m2-l2"
+        },
+        {
+          "question": "Which property adds space OUTSIDE an element's border?",
+          "options": [
+            "padding",
+            "margin",
+            "border",
+            "outline"
+          ],
+          "correct": 1,
+          "explanation": "margin pushes other elements away.",
+          "trap": "padding is inside the border.",
+          "lesson": "web-m2-l2"
+        },
+        {
+          "question": "What does display: flex do on a container?",
+          "options": [
+            "Hides it",
+            "Lines its children up with flexbox",
+            "Makes it fixed in place",
+            "Adds a border"
+          ],
+          "correct": 1,
+          "explanation": "display: flex turns the container into a flex container so its children line up in a row or column.",
+          "trap": "Hiding is display: none. Flex does not add borders or fix position.",
+          "lesson": "web-m2-l3"
+        },
+        {
+          "question": "Which property centers flex items horizontally in a row?",
+          "options": [
+            "align-items: center",
+            "justify-content: center",
+            "text-align: flex",
+            "center: true"
+          ],
+          "correct": 1,
+          "explanation": "justify-content works along the main axis, which is horizontal in a row.",
+          "trap": "align-items works on the cross axis, vertical in a row.",
+          "lesson": "web-m2-l3"
+        }
+      ]
+    },
+    {
+      "id": "web-m3",
+      "title": "Module 3: JavaScript Basics",
+      "lessons": [
+        {
+          "id": "web-m3-l1",
+          "title": "Variables and data types",
+          "content": "JavaScript makes pages interactive. Declare variables with let or const:\n\n    let score = 10;      // can change\n    const name = 'Ava';  // cannot be reassigned\n    score = score + 5;\n    console.log(score);  // 15\n\nconsole.log() prints to the browser console (open it with Cmd+Option+J).\n\nTypes: number (5), string ('hi'), boolean (true/false), array ([1, 2, 3]), object. Check a type with typeof:\n\n    typeof 'hi'   // 'string'\n\nCompare with === (checks value and type). Prefer it over ==.\n\nArrays start at 0: arr[0] is the first item.",
+          "video": ""
+        },
+        {
+          "id": "web-m3-l2",
+          "title": "Functions and conditions",
+          "content": "A function is a reusable block of code:\n\n    function greet(name) {\n      return 'Hello ' + name;\n    }\n    console.log(greet('Ava'));\n\nConditions choose what runs:\n\n    if (score >= 50) {\n      console.log('Pass');\n    } else {\n      console.log('Try again');\n    }\n\nJavaScript joins text with + and converts numbers to text when mixed with a string:\n\n    '5' + 5   // '55'\n    '5' - 2   // 3\n\nThe - operator only works on numbers, so '5' is converted to 5.",
+          "video": ""
+        },
+        {
+          "id": "web-m3-l3",
+          "title": "The DOM and events",
+          "content": "The DOM is the page as JavaScript sees it. You can find an element and change it:\n\n    const title = document.getElementById('title');\n    title.textContent = 'New text';\n\nEvents let code react to the user. addEventListener runs a function when something happens:\n\n    const btn = document.getElementById('btn');\n    btn.addEventListener('click', function () {\n      title.textContent = 'Clicked!';\n    });\n\nPut your script at the end of <body> (or use defer) so the elements exist before the code looks for them.",
+          "video": ""
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which keyword declares a variable that can change?",
+          "options": [
+            "const",
+            "let",
+            "fixed",
+            "static"
+          ],
+          "correct": 1,
+          "explanation": "let creates a variable you can reassign.",
+          "trap": "const cannot be reassigned, and fixed or static are not JavaScript declarations.",
+          "lesson": "web-m3-l1"
+        },
+        {
+          "question": "Which keyword declares a value that cannot be reassigned?",
+          "options": [
+            "let",
+            "var",
+            "const",
+            "final"
+          ],
+          "correct": 2,
+          "explanation": "const stops you from assigning a new value to the name.",
+          "trap": "let and var allow reassignment, and final is Java.",
+          "lesson": "web-m3-l1"
+        },
+        {
+          "question": "Which line prints to the browser console?",
+          "options": [
+            "print('Hi')",
+            "console.log('Hi')",
+            "echo('Hi')",
+            "log.console('Hi')"
+          ],
+          "correct": 1,
+          "explanation": "console.log() writes to the console.",
+          "trap": "print and echo belong to other languages.",
+          "lesson": "web-m3-l1"
+        },
+        {
+          "question": "What does === check?",
+          "options": [
+            "Only the value",
+            "Value and type",
+            "Only the type",
+            "Whether it is assigned"
+          ],
+          "correct": 1,
+          "explanation": "=== is strict equality: both value and type must match.",
+          "trap": "== only compares value after converting types, which can surprise you.",
+          "lesson": "web-m3-l1"
+        },
+        {
+          "question": "Which correctly defines a function?",
+          "options": [
+            "function greet() { }",
+            "def greet():",
+            "func greet() { }",
+            "greet = function:"
+          ],
+          "correct": 0,
+          "explanation": "JavaScript uses the function keyword with braces.",
+          "trap": "def is Python and func is not JavaScript.",
+          "lesson": "web-m3-l2"
+        },
+        {
+          "question": "What does typeof 'hi' return?",
+          "options": [
+            "'text'",
+            "'string'",
+            "'char'",
+            "'word'"
+          ],
+          "correct": 1,
+          "explanation": "Text values are strings in JavaScript.",
+          "trap": "JavaScript has no text, char or word type.",
+          "lesson": "web-m3-l1"
+        },
+        {
+          "question": "What is arr[0] for an array?",
+          "options": [
+            "The last item",
+            "The length",
+            "The first item",
+            "An error"
+          ],
+          "correct": 2,
+          "explanation": "Arrays count from 0, so index 0 is the first item.",
+          "trap": "The last item is arr[arr.length - 1].",
+          "lesson": "web-m3-l1"
+        },
+        {
+          "question": "Which method finds an element by its id?",
+          "options": [
+            "document.getElementById('x')",
+            "document.find('x')",
+            "document.id('x')",
+            "page.get('x')"
+          ],
+          "correct": 0,
+          "explanation": "getElementById returns the element with that id.",
+          "trap": "The others are not DOM methods.",
+          "lesson": "web-m3-l3"
+        },
+        {
+          "question": "Which code runs a function when a button is clicked?",
+          "options": [
+            "btn.onhover(fn)",
+            "btn.addEventListener('click', fn)",
+            "btn.run(fn)",
+            "btn.click = fn()"
+          ],
+          "correct": 1,
+          "explanation": "addEventListener attaches a function to an event such as click.",
+          "trap": "fn() would run the function immediately instead of on click.",
+          "lesson": "web-m3-l3"
+        },
+        {
+          "question": "How do you change the text of an element?",
+          "options": [
+            "el.textContent = 'Hi'",
+            "el.text('Hi')",
+            "el.write('Hi')",
+            "el.say = 'Hi'"
+          ],
+          "correct": 0,
+          "explanation": "Setting textContent replaces the text inside the element.",
+          "trap": "The other forms are not DOM properties or methods.",
+          "lesson": "web-m3-l3"
+        }
+      ]
+    }
+  ],
+  "finalBank": [
+    {
+      "question": "Which language gives a web page its structure?",
+      "options": [
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "Python"
+      ],
+      "correct": 1,
+      "explanation": "HTML describes the structure.",
+      "trap": "CSS styles and JavaScript adds behaviour.",
+      "lesson": "web-m1-l1",
+      "id": "web-f-e1",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which language styles a web page?",
+      "options": [
+        "HTML",
+        "CSS",
+        "SQL",
+        "XML"
+      ],
+      "correct": 1,
+      "explanation": "CSS controls colors, spacing and layout.",
+      "trap": "HTML only gives structure.",
+      "lesson": "web-m2-l1",
+      "id": "web-f-e2",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which language makes a page interactive?",
+      "options": [
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "Markdown"
+      ],
+      "correct": 0,
+      "explanation": "JavaScript runs in the browser and reacts to users.",
+      "trap": "HTML and CSS cannot run logic.",
+      "lesson": "web-m3-l1",
+      "id": "web-f-e3",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which tag creates a link?",
+      "options": [
+        "<link>",
+        "<a>",
+        "<href>",
+        "<url>"
+      ],
+      "correct": 1,
+      "explanation": "<a> with an href attribute makes a link.",
+      "trap": "<link> connects stylesheets, and the others do not exist.",
+      "lesson": "web-m1-l2",
+      "id": "web-f-e4",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which tag is the largest heading?",
+      "options": [
+        "<h1>",
+        "<h6>",
+        "<head>",
+        "<title>"
+      ],
+      "correct": 0,
+      "explanation": "<h1> is the top-level heading.",
+      "trap": "<h6> is the smallest.",
+      "lesson": "web-m1-l2",
+      "id": "web-f-e5",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which CSS property changes text color?",
+      "options": [
+        "color",
+        "font",
+        "text-color",
+        "fill"
+      ],
+      "correct": 0,
+      "explanation": "color sets the text color.",
+      "trap": "text-color is not a property.",
+      "lesson": "web-m2-l1",
+      "id": "web-f-e6",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which JavaScript keyword declares a constant?",
+      "options": [
+        "const",
+        "let",
+        "var",
+        "static"
+      ],
+      "correct": 0,
+      "explanation": "const cannot be reassigned.",
+      "trap": "let and var can be reassigned.",
+      "lesson": "web-m3-l1",
+      "id": "web-f-e7",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which prints to the browser console?",
+      "options": [
+        "console.log()",
+        "print()",
+        "echo()",
+        "write()"
+      ],
+      "correct": 0,
+      "explanation": "console.log() writes to the console.",
+      "trap": "print and echo are other languages.",
+      "lesson": "web-m3-l1",
+      "id": "web-f-e8",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Why should every <img> have an alt attribute?",
+      "options": [
+        "It sets the size",
+        "It describes the image for screen readers and failed loads",
+        "It links the image",
+        "It speeds up loading"
+      ],
+      "correct": 1,
+      "explanation": "alt text makes the image accessible.",
+      "trap": "alt does not affect size, links or speed.",
+      "lesson": "web-m1-l2",
+      "id": "web-f-m1",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Which selector targets class=\"intro\"?",
+      "options": [
+        ".intro",
+        "#intro",
+        "intro",
+        "*intro"
+      ],
+      "correct": 0,
+      "explanation": "A dot selects a class.",
+      "trap": "# selects an id.",
+      "lesson": "web-m2-l1",
+      "id": "web-f-m2",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "The box model from inside out is:",
+      "options": [
+        "content, padding, border, margin",
+        "margin, border, padding, content",
+        "content, border, margin, padding",
+        "padding, content, border, margin"
+      ],
+      "correct": 0,
+      "explanation": "Content, then padding, then border, then margin.",
+      "trap": "Margin is always the outermost layer.",
+      "lesson": "web-m2-l2",
+      "id": "web-f-m3",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "What does display: flex do?",
+      "options": [
+        "Hides the element",
+        "Makes children flex items that line up",
+        "Adds a shadow",
+        "Fixes the element on screen"
+      ],
+      "correct": 1,
+      "explanation": "It turns the element into a flex container.",
+      "trap": "Hiding uses display: none.",
+      "lesson": "web-m2-l3",
+      "id": "web-f-m4",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "What is the difference between let and const?",
+      "options": [
+        "None",
+        "const cannot be reassigned",
+        "let is faster",
+        "const only holds numbers"
+      ],
+      "correct": 1,
+      "explanation": "A const name cannot get a new value.",
+      "trap": "Both can hold any type, and speed is the same.",
+      "lesson": "web-m3-l1",
+      "id": "web-f-m5",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Which gets an element by id?",
+      "options": [
+        "document.getElementById('a')",
+        "document.getId('a')",
+        "document.query('a')",
+        "element('a')"
+      ],
+      "correct": 0,
+      "explanation": "getElementById returns the element.",
+      "trap": "The others are not DOM methods.",
+      "lesson": "web-m3-l3",
+      "id": "web-f-m6",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Which tag makes a numbered list?",
+      "options": [
+        "<ul>",
+        "<ol>",
+        "<nl>",
+        "<num>"
+      ],
+      "correct": 1,
+      "explanation": "<ol> is an ordered list.",
+      "trap": "<ul> gives bullets.",
+      "lesson": "web-m1-l3",
+      "id": "web-f-m7",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "What does '5' + 5 give in JavaScript?",
+      "options": [
+        "10",
+        "'55'",
+        "Error",
+        "NaN"
+      ],
+      "correct": 1,
+      "explanation": "+ with a string joins text, so the result is '55'.",
+      "trap": "Numbers are only added when both sides are numbers.",
+      "lesson": "web-m3-l2",
+      "id": "web-f-m8",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "What does '5' - 2 give in JavaScript?",
+      "options": [
+        "'52'",
+        "3",
+        "NaN",
+        "'3'"
+      ],
+      "correct": 1,
+      "explanation": "The - operator only works on numbers, so '5' becomes 5 and the result is 3.",
+      "trap": "Unlike +, - never joins text.",
+      "lesson": "web-m3-l2",
+      "id": "web-f-h1",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "What does 3 === '3' return?",
+      "options": [
+        "true",
+        "false",
+        "Error",
+        "undefined"
+      ],
+      "correct": 1,
+      "explanation": "The value looks the same but the types differ, so strict equality is false.",
+      "trap": "=== compares type as well as value.",
+      "lesson": "web-m3-l1",
+      "id": "web-f-h2",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "A box has width: 200px, padding: 20px, border: 5px and the default box sizing. What is its total width?",
+      "options": [
+        "200px",
+        "240px",
+        "250px",
+        "225px"
+      ],
+      "correct": 2,
+      "explanation": "200 + 20 + 20 + 5 + 5 = 250px.",
+      "trap": "By default width covers only the content, so padding and border are added.",
+      "lesson": "web-m2-l2",
+      "id": "web-f-h3",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which flex setting puts the first item at the left edge, the last at the right edge and equal gaps between?",
+      "options": [
+        "justify-content: center",
+        "justify-content: space-between",
+        "align-items: space-between",
+        "flex-wrap: wrap"
+      ],
+      "correct": 1,
+      "explanation": "space-between spreads items with the first and last at the edges.",
+      "trap": "center bunches items in the middle, and align-items works on the other axis.",
+      "lesson": "web-m2-l3",
+      "id": "web-f-h4",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "What does typeof [] return?",
+      "options": [
+        "'array'",
+        "'object'",
+        "'list'",
+        "'undefined'"
+      ],
+      "correct": 1,
+      "explanation": "Arrays are objects in JavaScript, so typeof says 'object'.",
+      "trap": "JavaScript has no 'array' result from typeof.",
+      "lesson": "web-m3-l1",
+      "id": "web-f-h5",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which is correct for a button with id=\"btn\" and a function sayHi?",
+      "options": [
+        "getElementById('btn').addEventListener('click', sayHi)",
+        "getElementById('btn').addEventListener('click', sayHi())",
+        "getElementById('btn').click(sayHi)",
+        "getElementById('btn').on = sayHi"
+      ],
+      "correct": 0,
+      "explanation": "Pass the function itself, without brackets, so it runs when clicked.",
+      "trap": "sayHi() would call it immediately and pass its result.",
+      "lesson": "web-m3-l3",
+      "id": "web-f-h6",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "let a = 2; let b = a; a = 5; console.log(b). What prints?",
+      "options": [
+        "5",
+        "2",
+        "7",
+        "undefined"
+      ],
+      "correct": 1,
+      "explanation": "b got a copy of the value 2, so changing a later does not change b.",
+      "trap": "Numbers are copied, not linked.",
+      "lesson": "web-m3-l1",
+      "id": "web-f-h7",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which HTML makes a link to https://example.com with the text Visit?",
+      "options": [
+        "<a href=\"https://example.com\">Visit</a>",
+        "<a src=\"https://example.com\">Visit</a>",
+        "<link href=\"https://example.com\">Visit</link>",
+        "<a>https://example.com Visit</a>"
+      ],
+      "correct": 0,
+      "explanation": "A link needs <a> with an href attribute.",
+      "trap": "src is for images and <link> is for stylesheets.",
+      "lesson": "web-m1-l2",
+      "id": "web-f-h8",
+      "difficulty": "HARD"
+    }
+  ]
+}

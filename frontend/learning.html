@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +6,8 @@
     <title>SkillBridge | Learning Room</title>
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
 </head>
 <body>
 
@@ -25,15 +26,11 @@
 <section class="learning-header">
     <a href="dashboard.html" class="back-link">← Back to My Learning</a>
     <h1 id="learningTitle">Course Learning Room</h1>
-    <p id="learningSubtitle">Learn at your own pace. Complete lessons and test your knowledge.</p>
+    <p id="learningSubtitle">Loading your course...</p>
 </section>
 
 <section class="learning-layout">
-
-    <!-- Lesson Main Area -->
     <div class="lesson-main">
-
-        <!-- Video -->
         <div class="video-container" id="videoContainer">
             <div class="video-placeholder">
                 <div class="play-icon">▶</div>
@@ -42,46 +39,29 @@
             </div>
         </div>
 
-        <!-- Lesson Details -->
         <div class="lesson-content">
             <span class="lesson-label">CURRENT LESSON</span>
-
             <h2 id="lessonTitle">Welcome to your course!</h2>
-
-            <p id="lessonDescription">
-                Select a module from the lesson list.
-            </p>
-
-            <button id="completeLessonBtn"
-                class="complete-lesson-btn"
-                onclick="completeCurrentLesson()"
-                disabled>
+            <p id="lessonDescription">Select a lesson from the list.</p>
+            <button id="completeLessonBtn" class="complete-lesson-btn" onclick="completeCurrentLesson()" disabled>
                 ✓ Mark Lesson as Complete
             </button>
         </div>
-        <!-- Quiz Section -->
-        <div class="lesson-quiz-card">
 
+        <div class="lesson-quiz-card" id="quizCardWrap">
             <div class="quiz-emoji">📝</div>
-
             <div class="lesson-quiz-info">
-                 <h2>Ready to test your knowledge?</h2>
-                 <p>Complete the lesson and take a short quiz to check what you learned.</p>
+                <h2 id="quizCardTitle">Quiz</h2>
+                <p id="quizCardText"></p>
             </div>
-            <a href="quiz.html" class="take-quiz-btn">
-        Take Quiz →
-            </a>
-
+            <a href="#" class="take-quiz-btn" id="quizLink" style="display:none;">Take Quiz →</a>
         </div>
-    
     </div>
 
-    <!-- Course Content Sidebar -->
     <aside class="lesson-sidebar">
         <h2>Course Content</h2>
         <div id="lessonList"></div>
     </aside>
-
 </section>
 
 <footer>
@@ -90,7 +70,130 @@
     <p class="copyright">© 2026 SkillBridge Learning Platform</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var enc = encodeURIComponent;
+var courseId = new URLSearchParams(location.search).get("course") || "";
+var P = null, currentId = null;
 
+// Lessons of modules that are not locked, in order.
+function flat() {
+    var out = [];
+    P.modules.forEach(function (m) {
+        if (m.status !== "LOCKED") m.lessons.forEach(function (l) { out.push({ m: m, l: l }); });
+    });
+    return out;
+}
+
+function fail(msg) {
+    $("learningSubtitle").textContent = msg;
+    $("completeLessonBtn").style.display = "none";
+    $("quizCardWrap").style.display = "none";
+}
+
+async function load(keepId) {
+    if (!SB.requireLogin()) return;
+    if (!courseId) return fail("Open a course from My Learning.");
+    var title;
+    try {
+        var r = await Promise.all([SB.api("/api/courses/" + enc(courseId)), SB.api("/api/courses/" + enc(courseId) + "/progress")]);
+        title = r[0].title; P = r[1];
+    } catch (e) { return fail(e.message); }
+    if (!P.enrolled) return fail("You are not enrolled in this course yet. Enroll from the course page first.");
+    $("learningTitle").textContent = title;
+    $("learningSubtitle").textContent = P.nextStep || "Continue learning.";
+    var items = flat();
+    var want = keepId || currentId;
+    var pick = items.find(function (x) { return x.l.id === want; }) ||
+               items.find(function (x) { return !x.l.done; }) || items[0];
+    currentId = pick ? pick.l.id : null;
+    renderSidebar(); renderLesson(); renderQuizCard();
+}
+
+function renderSidebar() {
+    var list = $("lessonList");
+    list.innerHTML = "";
+    P.modules.forEach(function (m) {
+        var locked = m.status === "LOCKED";
+        var head = document.createElement("div");
+        head.style.cssText = "font-weight:700;margin:14px 0 6px;" + (locked ? "opacity:.6;" : "");
+        head.textContent = (locked ? "🔒 " : m.quizPassed ? "✓ " : "") + m.title;
+        list.appendChild(head);
+        m.lessons.forEach(function (l, i) {
+            var it = document.createElement("div");
+            it.className = "lesson-item" + (l.id === currentId ? " active" : "") + (l.done ? " completed" : "");
+            if (locked) { it.style.opacity = ".5"; it.style.cursor = "not-allowed"; }
+            var a = document.createElement("span"); a.textContent = l.done ? "✓" : (locked ? "🔒" : String(i + 1));
+            var b = document.createElement("span"); b.textContent = l.title;
+            it.appendChild(a); it.appendChild(b);
+            if (!locked) it.onclick = function () { currentId = l.id; renderSidebar(); renderLesson(); renderQuizCard(); };
+            list.appendChild(it);
+        });
+    });
+}
+
+function renderLesson() {
+    var cur = flat().find(function (x) { return x.l.id === currentId; });
+    var btn = $("completeLessonBtn");
+    if (!cur) { $("lessonTitle").textContent = "No lesson open"; $("lessonDescription").textContent = "Pass the module quiz to unlock the next module."; btn.disabled = true; return; }
+    $("lessonTitle").textContent = cur.l.title;
+    $("lessonDescription").textContent = cur.l.content || "";
+    $("lessonDescription").style.whiteSpace = "pre-wrap";
+    var v = $("videoContainer");
+    v.innerHTML = "";
+    if (cur.l.video && cur.l.video.indexOf("https://www.youtube.com/embed/") === 0) {
+        var f = document.createElement("iframe");
+        f.src = cur.l.video; f.width = "100%"; f.height = "400";
+        f.style.cssText = "border:0;border-radius:12px;"; f.allowFullscreen = true;
+        v.appendChild(f);
+    } else {
+        v.innerHTML = '<div class="video-placeholder"><div class="play-icon">📖</div><h2>Reading lesson</h2><p>Read the lesson below.</p></div>';
+    }
+    btn.disabled = !!cur.l.done;
+    btn.textContent = cur.l.done ? "✓ Lesson completed" : "✓ Mark Lesson as Complete";
+}
+
+async function completeCurrentLesson() {
+    var items = flat();
+    var i = items.findIndex(function (x) { return x.l.id === currentId; });
+    if (i < 0) return;
+    var btn = $("completeLessonBtn");
+    btn.disabled = true;
+    try { await SB.api("/api/lessons/" + enc(currentId) + "/complete", { method: "POST" }); }
+    catch (e) { alert(e.message); btn.disabled = false; return; }
+    var next = items[i + 1];
+    await load(next ? next.l.id : currentId);
+}
+
+function attemptsText(q) {
+    if (!q) return "";
+    var t = q.attemptsLeft + " attempt(s) left.";
+    var when = q.nextRetryAt ? new Date(q.nextRetryAt) : null;
+    if (when && when > new Date()) t += " Next attempt opens at " + when.toLocaleTimeString() + ".";
+    return t;
+}
+
+function renderQuizCard() {
+    var cur = flat().find(function (x) { return x.l.id === currentId; });
+    var m = cur ? cur.m : null;
+    var link = $("quizLink");
+    link.style.display = "none";
+    function setCard(t, txt, href, label) {
+        $("quizCardTitle").textContent = t; $("quizCardText").textContent = txt;
+        if (href) { link.href = href; link.textContent = label; link.style.display = ""; }
+    }
+    var base = "?course=" + enc(courseId);
+    if (P.certificate && P.certificate.status !== "LOCKED") setCard("Course complete 🎉", "Your certificate is ready.", "certificate.html" + base, "Get certificate →");
+    else if (P.interview && P.interview.status === "UNLOCKED") setCard("Final step: AI interview", "You passed the final quiz. Complete the proctored interview to finish.", "interview.html" + base, "Start interview →");
+    else if (P.finalQuiz && P.finalQuiz.status !== "LOCKED" && !P.finalQuiz.passed) setCard("Final quiz unlocked", attemptsText(P.finalQuiz), "quiz.html" + base + "&final=1", "Take final quiz →");
+    else if (m) {
+        if (m.quizPassed) setCard("Module quiz passed ✓", "The next module is unlocked.");
+        else if (m.lessonsDone < m.lessonsTotal) setCard("Module quiz locked", "Finish all " + m.lessonsTotal + " lessons in this module to unlock its quiz (" + m.lessonsDone + " done).");
+        else setCard("Ready for the module quiz?", attemptsText(m.quiz), "quiz.html" + base + "&module=" + enc(m.id), "Take quiz →");
+    } else setCard("Quiz", "");
+}
+
+load();
+</script>
 </body>
 </html>

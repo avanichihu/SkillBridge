@@ -1,0 +1,410 @@
+{
+  "settings": {
+    "moduleQuizPassMark": 60,
+    "finalPassMark": 60,
+    "hardMinPercent": 40,
+    "finalPerLevel": 5,
+    "interviewPassMark": 60,
+    "maxAttempts": 5,
+    "waitMinutes": 10,
+    "moduleQuizSize": 5
+  },
+  "modules": [
+    {
+      "id": "ds-m1",
+      "title": "Module 1: Data Basics",
+      "lessons": [
+        {
+          "id": "ds-m1-l1",
+          "title": "What is data science?",
+          "content": "Data science uses data to answer questions and support decisions. A typical project follows these steps: ask a question, collect data, clean it, analyse it, visualise the results and share the findings.\n\nTools often used include Python, SQL, spreadsheets such as Excel, and charting tools such as Power BI or Tableau.",
+          "video": "https://www.youtube.com/embed/X3paOmcrTjQ"
+        },
+        {
+          "id": "ds-m1-l2",
+          "title": "Data types and cleaning",
+          "content": "Data can be numerical (age, price) or categorical (city, colour). Numerical data can be continuous, like height, or discrete, like number of children.\n\nReal data is messy. Cleaning means fixing missing values, removing duplicates, correcting wrong types and handling outliers. A common saying is \"garbage in, garbage out\": poor data gives poor results.\n\nSQL can filter rows with WHERE and combine tables with JOIN.",
+          "video": "https://www.youtube.com/embed/r-uOLxNrNk8"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which step comes right after collecting data?",
+          "options": [
+            "Sharing findings",
+            "Asking the question",
+            "Deleting it",
+            "Cleaning it"
+          ],
+          "correct": 3,
+          "explanation": "Data is cleaned before analysis.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ds-m1-l1"
+        },
+        {
+          "question": "SQL is mainly used to:",
+          "options": [
+            "Draw logos",
+            "Edit video",
+            "Query and manage data in databases",
+            "Browse the web"
+          ],
+          "correct": 2,
+          "explanation": "SQL talks to databases.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ds-m1-l1"
+        },
+        {
+          "question": "City names are what type of data?",
+          "options": [
+            "Continuous numerical",
+            "Categorical",
+            "Discrete numerical",
+            "Decimal"
+          ],
+          "correct": 1,
+          "explanation": "They are labels, not numbers.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ds-m1-l2"
+        },
+        {
+          "question": "Which is an example of data cleaning?",
+          "options": [
+            "Removing duplicate rows",
+            "Adding colours",
+            "Printing",
+            "Buying storage"
+          ],
+          "correct": 0,
+          "explanation": "Duplicates are removed during cleaning.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ds-m1-l2"
+        },
+        {
+          "question": "Garbage in, garbage out means:",
+          "options": [
+            "Data should be deleted",
+            "Models are always right",
+            "Only big data works",
+            "Poor data gives poor results"
+          ],
+          "correct": 3,
+          "explanation": "Result quality depends on data quality.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ds-m1-l2"
+        }
+      ]
+    },
+    {
+      "id": "ds-m2",
+      "title": "Module 2: Analysing Data",
+      "lessons": [
+        {
+          "id": "ds-m2-l1",
+          "title": "Descriptive statistics",
+          "content": "Descriptive statistics summarise data. The mean is the average, the median is the middle value when sorted, and the mode is the most frequent value. The median is better than the mean when outliers exist, for example salaries with a few very high earners.\n\nStandard deviation measures how spread out values are. A small value means data sits close to the mean.",
+          "video": "https://www.youtube.com/embed/GPVsHOlRBBI"
+        },
+        {
+          "id": "ds-m2-l2",
+          "title": "Data visualisation",
+          "content": "Pick the chart to fit the question. Line charts show trends over time. Bar charts compare categories. Scatter plots show the relationship between two numbers. Histograms show how values are distributed. Pie charts suit only a few parts of a whole.\n\nGood charts have clear titles, labelled axes and no clutter. Avoid truncated axes that exaggerate differences."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "The median is:",
+          "options": [
+            "The average",
+            "The most frequent value",
+            "The middle value when sorted",
+            "The largest value"
+          ],
+          "correct": 2,
+          "explanation": "Sort the values and take the middle one.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ds-m2-l1"
+        },
+        {
+          "question": "Which measure resists outliers best?",
+          "options": [
+            "Mean",
+            "Median",
+            "Sum",
+            "Range"
+          ],
+          "correct": 1,
+          "explanation": "Extreme values barely move the median.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ds-m2-l1"
+        },
+        {
+          "question": "Standard deviation measures:",
+          "options": [
+            "How spread out the data is",
+            "The total",
+            "The middle",
+            "The count"
+          ],
+          "correct": 0,
+          "explanation": "It describes spread.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ds-m2-l1"
+        },
+        {
+          "question": "Best chart for a trend over time:",
+          "options": [
+            "Pie chart",
+            "Word cloud",
+            "List of names",
+            "Line chart"
+          ],
+          "correct": 3,
+          "explanation": "Lines show change over time.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ds-m2-l2"
+        },
+        {
+          "question": "A scatter plot shows:",
+          "options": [
+            "Parts of a whole",
+            "Text frequency",
+            "The relationship between two numbers",
+            "Time zones"
+          ],
+          "correct": 2,
+          "explanation": "Each point has an x and a y value.",
+          "trap": "Re-read the lesson. The other options describe different ideas.",
+          "lesson": "ds-m2-l2"
+        }
+      ]
+    }
+  ],
+  "finalBank": [
+    {
+      "question": "The mean is:",
+      "options": [
+        "The middle value",
+        "The average",
+        "The most frequent value",
+        "The spread"
+      ],
+      "correct": 1,
+      "explanation": "Mean means average.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m2-l1",
+      "id": "ds-f-e1",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which tool is a spreadsheet?",
+      "options": [
+        "Excel",
+        "Photoshop",
+        "Figma",
+        "Git"
+      ],
+      "correct": 0,
+      "explanation": "Excel is a spreadsheet tool.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m1-l1",
+      "id": "ds-f-e2",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Missing values are handled during:",
+      "options": [
+        "Sharing",
+        "Printing",
+        "Naming",
+        "Cleaning"
+      ],
+      "correct": 3,
+      "explanation": "Cleaning fixes missing data.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m1-l2",
+      "id": "ds-f-e3",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "Which chart compares categories?",
+      "options": [
+        "Scatter plot",
+        "Histogram",
+        "Bar chart",
+        "Line chart over years"
+      ],
+      "correct": 2,
+      "explanation": "Bars compare categories.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m2-l2",
+      "id": "ds-f-e4",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "What does WHERE do in SQL?",
+      "options": [
+        "Deletes tables",
+        "Filters rows",
+        "Draws charts",
+        "Sorts colours"
+      ],
+      "correct": 1,
+      "explanation": "WHERE keeps matching rows.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m1-l2",
+      "id": "ds-f-e5",
+      "difficulty": "EASY"
+    },
+    {
+      "question": "What is the median of 2, 3, 3, 4, 100?",
+      "options": [
+        "3",
+        "22.4",
+        "4",
+        "100"
+      ],
+      "correct": 0,
+      "explanation": "The middle of the sorted list is 3.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m2-l1",
+      "id": "ds-f-m1",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Which is discrete numerical data?",
+      "options": [
+        "Height",
+        "City",
+        "Colour",
+        "Number of children"
+      ],
+      "correct": 3,
+      "explanation": "Counts are discrete.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m1-l2",
+      "id": "ds-f-m2",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "JOIN in SQL:",
+      "options": [
+        "Deletes rows",
+        "Sorts rows",
+        "Combines rows from tables using a key",
+        "Renames a table"
+      ],
+      "correct": 2,
+      "explanation": "JOIN links related tables.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m1-l2",
+      "id": "ds-f-m3",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "A histogram shows:",
+      "options": [
+        "Parts of a whole",
+        "The distribution of values",
+        "A list of names",
+        "A map"
+      ],
+      "correct": 1,
+      "explanation": "It groups values into bins.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m2-l2",
+      "id": "ds-f-m4",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "Why can a truncated axis mislead?",
+      "options": [
+        "It exaggerates differences",
+        "It hides titles",
+        "It adds colour",
+        "It improves accuracy"
+      ],
+      "correct": 0,
+      "explanation": "Small gaps look huge.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m2-l2",
+      "id": "ds-f-m5",
+      "difficulty": "MEDIUM"
+    },
+    {
+      "question": "What is the mean of 2, 3, 3, 4, 100?",
+      "options": [
+        "3",
+        "4",
+        "100",
+        "22.4"
+      ],
+      "correct": 3,
+      "explanation": "112 divided by 5 is 22.4.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m2-l1",
+      "id": "ds-f-h1",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Salaries with a few extreme highs: the best measure of typical pay is:",
+      "options": [
+        "The mean",
+        "The maximum",
+        "The median",
+        "The sum"
+      ],
+      "correct": 2,
+      "explanation": "The median resists outliers.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m2-l1",
+      "id": "ds-f-h2",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "A low standard deviation means:",
+      "options": [
+        "Values are far apart",
+        "Values are close to the mean",
+        "Data is missing",
+        "Data is categorical"
+      ],
+      "correct": 1,
+      "explanation": "Low spread means tight data.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m2-l1",
+      "id": "ds-f-h3",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which question suits a scatter plot?",
+      "options": [
+        "Is study time related to marks?",
+        "Share of sales across 3 products",
+        "Monthly sales trend",
+        "A list of names"
+      ],
+      "correct": 0,
+      "explanation": "It compares two numbers.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m2-l2",
+      "id": "ds-f-h4",
+      "difficulty": "HARD"
+    },
+    {
+      "question": "Which step often takes the most time in real projects?",
+      "options": [
+        "Choosing a font",
+        "Naming files",
+        "Printing",
+        "Cleaning data"
+      ],
+      "correct": 3,
+      "explanation": "Real data is messy.",
+      "trap": "Re-read the lesson. The other options describe different ideas.",
+      "lesson": "ds-m1-l2",
+      "id": "ds-f-h5",
+      "difficulty": "HARD"
+    }
+  ]
+}
