@@ -12,3 +12,7 @@ backend/data/users.json
 backend/data/students.json
 .DS_Store
 node_modules/
+
+out/
+backend/data/users_java.json
+backend/data/sessions_java.json
