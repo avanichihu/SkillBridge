@@ -138,7 +138,7 @@ Protected endpoints need the header `Authorization: Bearer <token>`.
 
 ## Team
 
-Avani Jain, Ganavi KT, Manswi and Shalini.
+Avani Jain, Ganavi KT, Manaswi Srivastava and Shalini B.
 
 ## License
 
