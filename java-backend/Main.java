@@ -66,6 +66,15 @@ public class Main {
         }
         if (get && resource.equals("curriculum")) return outline(action);
 
+        // Instructor dashboard: only emails listed in instructors.txt
+        if (get && resource.equals("instructor")) {
+            String email = auth.requireUser(token);
+            var list = Store.DATA.resolve("instructors.txt");
+            if (!java.nio.file.Files.exists(list) || java.nio.file.Files.readAllLines(list).stream().noneMatch(l -> l.trim().equalsIgnoreCase(email)))
+                throw new ApiError(403, "Only the instructor can see this page.");
+            return flow.overview(auth.users());
+        }
+
         // Course flow, interview and my certificates (sign-in needed)
         boolean courseStep = resource.equals("courses") && (extra.equals("enroll") || extra.equals("progress") || extra.equals("final-quiz"));
         if (courseStep || resource.equals("modules") || resource.equals("quizzes") || resource.equals("interview")

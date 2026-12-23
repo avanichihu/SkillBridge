@@ -405,6 +405,35 @@ class Flow {
         return out;
     }
 
+    /** Real progress of every registered student, for the instructor. */
+    Object overview(Map<String, Object> users) throws Exception {
+        Map<String, Object> data = load(), all = curriculum(), titles = Store.read("courses.json");
+        List<Object> courses = new ArrayList<>(), rows = new ArrayList<>();
+        Set<String> enrolled = new HashSet<>();
+        int completed = 0;
+        long total = 0;
+        for (var c : titles.entrySet()) {
+            Object title = map(c.getValue()).get("title");
+            int count = 0;
+            long sum = 0;
+            for (var u : users.entrySet()) {
+                Object mine = data.get(u.getKey());
+                if (mine == null || !map(mine).containsKey(c.getKey()) || !all.containsKey(c.getKey())) continue;
+                Map<String, Object> v = view(c.getKey(), map(all.get(c.getKey())), map(map(mine).get(c.getKey())));
+                long percent = (long) v.get("percent");
+                rows.add(Store.obj("student", map(u.getValue()).get("name"), "course", title, "progress", percent));
+                enrolled.add(u.getKey());
+                count++;
+                sum += percent;
+                if (percent >= 100) completed++;
+            }
+            total += sum;
+            courses.add(Store.obj("title", title, "students", count, "progress", count == 0 ? 0 : sum / count));
+        }
+        return Store.obj("totalCourses", titles.size(), "students", enrolled.size(), "completed", completed,
+                "average", rows.isEmpty() ? 0 : total / rows.size(), "courses", courses, "rows", rows);
+    }
+
     // ---------- interview ----------
     private void interviewAccess(Map<String, Object> course, Map<String, Object> rec) {
         State st = compute(course, rec);

@@ -28,3 +28,4 @@ backend/data/users*.json
 backend/data/students.json
 backend/data/progress*.json
 backend/data/certificates*.json
+java-backend/data/instructors.txt

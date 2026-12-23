@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Verify Certificate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+</head>
+<body>
+    <header><nav class="navbar"><div class="logo">Skill<span>Bridge</span></div>
+        <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="courses.html">Courses</a></li></ul></nav></header>
+    <main style="max-width:600px;margin:60px auto;padding:0 20px;text-align:center">
+        <h1>Certificate Verification</h1>
+        <div id="result">Checking...</div>
+    </main>
+    <script>
+    (function () {
+        var box = document.getElementById("result");
+        var code = new URLSearchParams(location.search).get("code") || "";
+        function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+        fetch("/api/verify/" + encodeURIComponent(code)).then(function (r) { return r.json(); }).then(function (c) {
+            box.innerHTML = c.valid
+                ? "<h2>\u2705 Valid certificate</h2><p><strong>" + esc(c.studentName) + "</strong><br>completed <strong>" + esc(c.courseTitle) +
+                  "</strong></p><p>Issued on " + new Date(c.issuedOn).toLocaleDateString() + "<br>Code: " + esc(c.code) + "</p>"
+                : "<h2>\u274c No certificate matches this code.</h2>";
+        }).catch(function () { box.textContent = "Could not check the certificate. Is the server running?"; });
+    })();
+    </script>
+</body>
+</html>
