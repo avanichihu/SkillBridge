@@ -1,23 +1,52 @@
-# SkillBridge
+<div align="center">
 
-SkillBridge is a learning platform where a student signs up, uploads a resume, takes a pretest, gets a personalised course path, completes courses step by step, passes an AI proctored interview, and earns a certificate.
+# 🎓 SkillBridge
 
-The backend is written in **Java** with no external libraries, and the frontend is plain HTML, CSS and JavaScript.
+**Learn the right course, prove you learned it, and earn a certificate anyone can check.**
 
-## Features
+Java backend · HTML, CSS and JavaScript frontend · No external Java libraries
 
-- **Accounts:** sign up and log in with email and password. Passwords are hashed with PBKDF2 and sessions use tokens.
-- **Resume analysis:** upload a PDF, DOCX or TXT resume (or paste the text). The server detects about 25 known skills. Only the detected skills are stored, never the resume itself.
-- **Goal and pretest:** the student picks a target role (Web Developer, Software Developer, Data Scientist, Data Analyst, AI/ML Engineer, UI/UX Designer) and takes a pretest of up to 15 questions. Each area is scored Beginner, Intermediate or Advanced.
-- **Personalised course path:** courses are ordered by the student's level and goal, marked Start here, Recommended, Take later, Optional revision or Likely skip, with a reason. Missing skills for the goal are listed.
-- **Course categories:** Programming, Web Development, AI & Machine Learning, Data Science and UI/UX Design, with search and filters.
-- **Sequential learning flow:** modules (lessons and a module quiz), then a final quiz, then the AI interview, then the certificate. The rules are enforced on the server.
-- **AI proctored interview:** camera and microphone check, full screen, 5 spoken questions of 90 seconds each. Warnings for tab switching, leaving full screen, copy/paste and (in Chrome) no face or more than one face. Three warnings stop the interview.
-- **My Answers:** after completing a course, students can revisit their quiz and interview questions and answers.
-- **Certificates:** issued only after the interview is passed, with a barcode.
-- **Dark and light mode:** a toggle in the navbar, remembered in the browser.
+[Screenshots](#-screenshots) · [Quick start](#-quick-start) · [Features](#-features) · [Team](#-team)
 
-## Tech stack
+</div>
+
+## 💡 Why SkillBridge?
+
+Students often don't know which course to take next, and finishing videos doesn't show that they understood them. SkillBridge builds a course path from your resume and a pretest, unlocks lessons step by step, and issues a certificate only after quizzes and a proctored interview.
+
+## 🧭 How it works
+
+```mermaid
+flowchart LR
+    A[Upload resume] --> B[Choose a goal] --> C[Pretest] --> D[Course path]
+    D --> E[Modules and quizzes] --> F[Final quiz] --> G[AI interview] --> H[Certificate]
+```
+
+## 📸 Screenshots
+
+| Home | Courses |
+|---|---|
+| ![Home page](docs/screenshots/home.png) | ![Course catalogue](docs/screenshots/courses.png) |
+| **Personalised path** | **My Answers** |
+| ![Learning path](docs/screenshots/path.png) | ![Saved answers](docs/screenshots/answers.png) |
+| **Certificate** | **Instructor Dashboard** |
+| ![Certificate](docs/screenshots/certificate.png) | ![Instructor dashboard](docs/screenshots/instructor.png) |
+
+## ✨ Features
+
+**For students**
+- 📄 Resume skill detection (PDF, DOCX or TXT). Only the skill names are saved.
+- 🎯 A goal, a pretest and a course path that explains each recommendation.
+- 🔒 Step-by-step learning, with the order enforced by the server.
+- 🎤 AI proctored interview with camera, microphone and tab-switch warnings.
+- 🏅 Certificate with a barcode and a verification page.
+- 📝 My Answers, to revise questions after completing a course.
+- 🌙 Dark and light mode.
+
+**For instructors**
+- 📊 A dashboard of each registered student's real progress, open only to listed emails.
+
+## 🛠 Tech stack
 
 | Layer | Technology |
 |---|---|
@@ -28,31 +57,29 @@ The backend is written in **Java** with no external libraries, and the frontend 
 | Resume reading | pdf.js and mammoth.js, loaded from a CDN in the browser |
 | Interview AI | Claude API if `ANTHROPIC_API_KEY` is set, otherwise a built-in fallback |
 
-## Getting started
+## 🚀 Quick start
 
-Requirements: JDK 17 or newer (`javac -version` to check).
+You need JDK 17 or newer (`javac -version` to check).
 
-~~~bash
+```bash
 git clone https://github.com/avanichihu/SkillBridge.git
 cd SkillBridge
 javac -encoding utf-8 -d out java-backend/*.java
 java -cp out Main
-~~~
+```
 
-Run both commands from the project folder, not from inside `java-backend`. Then open http://localhost:3000. To use another port: `PORT=5000 java -cp out Main`.
+Open http://localhost:3000, click **Login**, then **Create account**. Use Chrome or Edge for the interview.
 
-## How a student uses it
+**Instructor access:** register an account, then run this with its email:
 
-1. Open the site, click **Login**, then **Create account**.
-2. Upload a resume (or paste the text) and review the detected skills.
-3. Choose the role you want to become.
-4. Take the pretest and see your levels and recommended courses.
-5. Enroll in a course and complete each module: lessons, then the module quiz.
-6. Pass the final quiz.
-7. Take the AI proctored interview (use Chrome or Edge on `localhost` or HTTPS).
-8. Download the certificate.
+```bash
+echo "teacher@example.com" > java-backend/data/instructors.txt
+```
 
-## Course flow rules
+## 📚 More details
+
+<details>
+<summary><b>Course flow rules</b></summary>
 
 Defaults live in each course's `settings`:
 
@@ -64,7 +91,10 @@ Defaults live in each course's `settings`:
 | Interview pass mark | 60% |
 | Maximum attempts | 5, with a 10 minute wait between attempts |
 
-## Project structure
+</details>
+
+<details>
+<summary><b>Project structure</b></summary>
 
 ~~~
 java-backend/
@@ -79,7 +109,10 @@ java-backend/
 frontend/                 HTML pages, scripts and styles
 ~~~
 
-## Adding a course
+</details>
+
+<details>
+<summary><b>Adding a course</b></summary>
 
 1. Add the course to `java-backend/data/courses.json` with a category (`programming`, `web`, `ai`, `data` or `design`).
 2. Create `java-backend/data/courses/<course-id>.json` with `settings`, `modules` (each with `lessons` and a `quiz`) and a `finalBank` of EASY, MEDIUM and HARD questions. Copy `java.json` as a template.
@@ -87,7 +120,10 @@ frontend/                 HTML pages, scripts and styles
 
 A course without a curriculum file cannot be enrolled in.
 
-## API overview
+</details>
+
+<details>
+<summary><b>API overview</b></summary>
 
 | Endpoint | Purpose |
 |---|---|
@@ -101,35 +137,42 @@ A course without a curriculum file cannot be enrolled in.
 | `GET /api/curriculum/:courseId` | Course outline |
 | `POST /api/courses/:id/enroll` | Enroll |
 | `/api/interview/...` | Interview questions and scoring |
+| `GET /api/me/answers` | Saved answers of completed courses |
+| `GET /api/verify/:code` | Public certificate check |
+| `GET /api/instructor/overview` | Student progress (instructor only) |
 
 Protected endpoints need the header `Authorization: Bearer <token>`.
 
-## Privacy and security notes
+</details>
+
+<details>
+<summary><b>Privacy and security</b></summary>
 
 - `java-backend/data/users_java.json` and `java-backend/data/sessions_java.json` hold accounts and login tokens. They are listed in `.gitignore`, so keep them out of Git.
 - Resume files are read in the browser, and only the detected skill names are saved.
 - Interview video is not recorded or uploaded. Only answer text and the warning count go to the server.
 - Browser proctoring discourages cheating but cannot fully prevent it.
 
-## Known limitations
+</details>
+
+## ⚠️ Known limitations
 
 - Data is stored in JSON files, which suits a student project but not many users.
-- Some older pages still keep progress in the browser's localStorage.
+- Some older pages still keep progress in the browser.
 - There is no HTTPS, rate limiting or password reset.
-- Skill detection is keyword based, so skills outside the list in `onboarding.json` are not found.
-- Camera, microphone, speech-to-text and face detection work best in Chrome or Edge.
+- The certificate barcode points to the computer running the server, so it won't open on a phone.
 
-## Roadmap
+## 🔭 Roadmap
 
-- Store all progress per account on the server
 - Replace JSON files with a database
-- Larger question banks and more lessons per course
-- Password reset and email verification
+- Put the site online
+- Add password reset and email verification
+- Add more questions and lessons
 
-## Team
+## 👥 Team
 
 Avani Jain, Ganavi KT, Manaswi Srivastava and Shalini B.
 
-## License
+## 📄 License
 
 For educational use.
