@@ -2,9 +2,9 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
 
-/** Reads and writes the JSON files in backend/data. */
+/** Reads and writes the JSON files in java-backend/data. */
 class Store {
-    static final Path DATA = Path.of("backend", "data");
+    static final Path DATA = Path.of("java-backend", "data");
 
     @SuppressWarnings("unchecked")
     static Map<String, Object> map(Object o) { return (Map<String, Object>) o; }

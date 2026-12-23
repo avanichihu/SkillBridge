@@ -153,6 +153,9 @@
         $("obHello").textContent = "Hi " + me.name + ", let's find the right courses for you.";
         if (me.onboarding && me.onboarding.complete) {
             A.api("/api/onboarding/recommendations").then(drawResult);
+        } else if (me.onboarding && me.onboarding.skills) {
+            show("stepGoal");
+            loadGoals();
         } else {
             show("stepResume");
         }

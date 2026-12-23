@@ -4,7 +4,7 @@
     var token = localStorage.getItem("skillbridgeToken");
     var user = null;
     try { user = JSON.parse(localStorage.getItem("skillbridgeUser") || "null"); } catch (e) {}
-    var guarded = ["dashboard.html", "learning.html", "quiz.html", "profile.html", "interview.html", "certificate.html", "onboarding.html"];
+    var guarded = ["dashboard.html", "learning.html", "quiz.html", "profile.html", "interview.html", "certificate.html", "onboarding.html", "answers.html"];
 
     if (guarded.indexOf(page) > -1) {
         if (!token) { location.replace("login.html?next=" + encodeURIComponent(page + location.search)); return; }
@@ -51,9 +51,14 @@
         out.className = "logout-link";
         out.textContent = "Logout";
         out.addEventListener("click", function (e) { e.preventDefault(); window.SBAuth.logout(); });
-        btn.insertAdjacentElement("afterend", out);
+        if (!window.SB) btn.insertAdjacentElement("afterend", out);
 
         var links = document.querySelector(".navbar .nav-links");
+        if (links && !links.querySelector('a[href="answers.html"]')) {
+            var item = document.createElement("li");
+            item.innerHTML = '<a href="answers.html">My Answers</a>';
+            links.appendChild(item);
+        }
         if (links && !links.querySelector('a[href="onboarding.html"]')) {
             var li = document.createElement("li");
             li.innerHTML = '<a href="onboarding.html">My Path</a>';

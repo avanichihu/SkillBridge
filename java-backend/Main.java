@@ -10,6 +10,9 @@ public class Main {
     private static final Path FRONTEND = Path.of("frontend").toAbsolutePath();
     private static AuthService auth;
     private static OnboardingService onboarding;
+    private static final Certificates certificates = new Certificates();
+    private static final Flow flow = new Flow(certificates);
+    private static final Interview interview = new Interview(flow);
 
     public static void main(String[] args) throws Exception {
         auth = new AuthService();
@@ -24,7 +27,15 @@ public class Main {
     private static void handle(HttpExchange x) throws IOException {
         String path = x.getRequestURI().getPath();
         try {
-            if (path.startsWith("/api/")) json(x, 200, api(x, path.substring(5).split("/")));
+            if (path.startsWith("/api/")) {
+                Object result = api(x, path.substring(5).split("/"));
+                if (result instanceof byte[] png) send(x, 200, "image/png", png);
+                else json(x, 200, result);
+            } else if (path.startsWith("/verify/")) {
+                x.getResponseHeaders().set("Location", "/verify.html?code=" + path.substring(8).replaceAll("[^A-Za-z0-9-]", ""));
+                x.sendResponseHeaders(302, -1);
+                x.close();
+            }
             else file(x, path.equals("/") ? "index.html" : path.substring(1));
         } catch (ApiError e) {
             json(x, e.status, Store.obj("error", e.getMessage()));
@@ -42,6 +53,42 @@ public class Main {
         Map<String, Object> body = raw.isBlank() ? new LinkedHashMap<>() : Store.map(Json.parse(raw));
 
         if (resource.equals("health")) return Store.obj("status", "ok");
+        String extra = p.length > 2 ? p[2] : "", last = p.length > 3 ? p[3] : "";
+        boolean get = method.equals("GET"), post = method.equals("POST");
+
+        // Public certificate routes (no sign-in needed)
+        if (get && resource.equals("certificates") && extra.equals("barcode"))
+            return Certificates.barcode("http://" + x.getRequestHeaders().getFirst("Host") + "/verify/" + certificates.get(action).get("code"));
+        if (get && resource.equals("verify")) {
+            Map<String, Object> c = certificates.get(action);
+            return Store.obj("valid", true, "code", c.get("code"), "studentName", c.get("studentName"),
+                    "courseTitle", c.get("courseTitle"), "issuedOn", c.get("issuedOn"));
+        }
+        if (get && resource.equals("curriculum")) return outline(action);
+
+        // Course flow, interview and my certificates (sign-in needed)
+        boolean courseStep = resource.equals("courses") && (extra.equals("enroll") || extra.equals("progress") || extra.equals("final-quiz"));
+        if (courseStep || resource.equals("modules") || resource.equals("quizzes") || resource.equals("interview")
+                || (resource.equals("lessons") && extra.equals("complete")) || (resource.equals("me") && action.equals("certificates"))
+                || (resource.equals("me") && action.equals("answers"))) {
+            String email = auth.requireUser(token);
+            String name = (String) Store.map(auth.users().get(email)).get("name");
+            synchronized (flow) {
+                if (resource.equals("me") && action.equals("answers")) return flow.answers(email);
+                if (resource.equals("me")) return certificates.listFor(email, "http://" + x.getRequestHeaders().getFirst("Host"));
+                if (courseStep && post && extra.equals("enroll")) return flow.enroll(email, action);
+                if (courseStep && get && extra.equals("progress")) return flow.progress(email, action);
+                if (courseStep && get && extra.equals("final-quiz") && last.isEmpty()) return flow.finalQuiz(email, action);
+                if (courseStep && post && last.equals("submit")) return flow.submitFinalQuiz(email, action, body);
+                if (resource.equals("lessons") && post) return flow.completeLesson(email, action);
+                if (resource.equals("modules") && get && extra.equals("quiz")) return flow.moduleQuiz(email, action);
+                if (resource.equals("quizzes") && post && extra.equals("submit")) return flow.submitModuleQuiz(email, action, body);
+                if (resource.equals("interview") && get && action.equals("questions")) return interview.questions(email, extra);
+                if (resource.equals("interview") && post && action.equals("submit")) return interview.submit(email, name, body);
+                if (resource.equals("interview") && get && action.equals("status")) return interview.status(email, extra);
+            }
+            throw new ApiError(404, "Not found");
+        }
         if (resource.equals("courses") || resource.equals("lessons")) {
             Map<String, Object> all = Store.read(resource + ".json");
             if (action.isEmpty()) return all;
@@ -68,6 +115,23 @@ public class Main {
             return result;
         }
         throw new ApiError(404, "Not found");
+    }
+
+    /** Public course outline: titles and counts only, no lesson text or answers. */
+    private static Object outline(String id) throws Exception {
+        Map<String, Object> c = Flow.course(id), settings = Store.map(c.get("settings"));
+        List<Object> modules = new ArrayList<>();
+        for (Object o : Store.list(c.get("modules"))) {
+            Map<String, Object> m = Store.map(o);
+            List<Object> lessons = new ArrayList<>();
+            for (Object l : Store.list(m.get("lessons")))
+                lessons.add(Store.obj("id", Store.map(l).get("id"), "title", Store.map(l).get("title")));
+            int size = Flow.num(settings.get("moduleQuizSize"), Store.list(m.get("quiz")).size());
+            modules.add(Store.obj("id", m.get("id"), "order", modules.size() + 1, "title", m.get("title"), "lessons", lessons,
+                    "quiz", Store.obj("questions", Math.min(size, Store.list(m.get("quiz")).size()))));
+        }
+        return Store.obj("courseId", id, "settings", settings, "modules", modules,
+                "finalQuiz", Store.obj("perLevel", settings.get("finalPerLevel"), "levels", List.of("EASY", "MEDIUM", "HARD")));
     }
 
     private static Object onboardingRoute(String route, String email, Map<String, Object> ob, Map<String, Object> body) throws Exception {

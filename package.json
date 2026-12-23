@@ -2,13 +2,9 @@
   "name": "skillbridge",
   "version": "1.0.0",
   "description": "SkillBridge online learning platform: frontend, backend and docs",
-  "main": "backend/server.js",
+  "main": "java-backend/Main.java",
   "scripts": {
-    "start": "node backend/server.js",
-    "test": "node --test"
-  },
-  "engines": {
-    "node": ">=18"
+    "start": "javac -d out java-backend/*.java && java -cp out Main"
   },
   "license": "MIT"
 }
