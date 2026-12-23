@@ -2,17 +2,18 @@
 
 SkillBridge is a learning platform where a student signs up, uploads a resume, takes a pretest, gets a personalised course path, completes courses step by step, passes an AI proctored interview, and earns a certificate.
 
-It runs on plain Node.js with **no dependencies** (no Express, no `npm install`) and a plain HTML, CSS and JavaScript frontend.
+The backend is written in **Java** with no external libraries, and the frontend is plain HTML, CSS and JavaScript.
 
 ## Features
 
-- **Accounts:** sign up and log in with email and password. Passwords are hashed with scrypt and sessions use tokens.
+- **Accounts:** sign up and log in with email and password. Passwords are hashed with PBKDF2 and sessions use tokens.
 - **Resume analysis:** upload a PDF, DOCX or TXT resume (or paste the text). The server detects about 25 known skills. Only the detected skills are stored, never the resume itself.
 - **Goal and pretest:** the student picks a target role (Web Developer, Software Developer, Data Scientist, Data Analyst, AI/ML Engineer, UI/UX Designer) and takes a pretest of up to 15 questions. Each area is scored Beginner, Intermediate or Advanced.
 - **Personalised course path:** courses are ordered by the student's level and goal, marked Start here, Recommended, Take later, Optional revision or Likely skip, with a reason. Missing skills for the goal are listed.
 - **Course categories:** Programming, Web Development, AI & Machine Learning, Data Science and UI/UX Design, with search and filters.
 - **Sequential learning flow:** modules (lessons and a module quiz), then a final quiz, then the AI interview, then the certificate. The rules are enforced on the server.
 - **AI proctored interview:** camera and microphone check, full screen, 5 spoken questions of 90 seconds each. Warnings for tab switching, leaving full screen, copy/paste and (in Chrome) no face or more than one face. Three warnings stop the interview.
+- **My Answers:** after completing a course, students can revisit their quiz and interview questions and answers.
 - **Certificates:** issued only after the interview is passed, with a barcode.
 - **Dark and light mode:** a toggle in the navbar, remembered in the browser.
 
@@ -21,27 +22,24 @@ It runs on plain Node.js with **no dependencies** (no Express, no `npm install`)
 | Layer | Technology |
 |---|---|
 | Frontend | HTML, CSS, vanilla JavaScript |
-| Backend | Node.js 18+ using only built-in modules |
+| Backend | Java 17+ using only the JDK |
 | API | REST-style JSON endpoints under `/api` |
-| Data | JSON files in `backend/data/` |
+| Data | JSON files in `java-backend/data/` |
 | Resume reading | pdf.js and mammoth.js, loaded from a CDN in the browser |
-| Interview AI |  with a built-in fallback |
+| Interview AI | Claude API if `ANTHROPIC_API_KEY` is set, otherwise a built-in fallback |
 
 ## Getting started
 
-Requirements: Node.js 18 or newer (`node -v` to check).
+Requirements: JDK 17 or newer (`javac -version` to check).
 
 ~~~bash
 git clone https://github.com/avanichihu/SkillBridge.git
 cd SkillBridge
-npm start
+javac -encoding utf-8 -d out java-backend/*.java
+java -cp out Main
 ~~~
 
-Open http://localhost:3000. To use another port: `PORT=5000 npm start`.
-
-Quick check: http://localhost:3000/api/health should return `{"status":"ok"}`.
-
-If you see `EADDRINUSE`, an old server is still running. Stop it with `lsof -ti:3000 | xargs kill`, then run `npm start` again.
+Run both commands from the project folder, not from inside `java-backend`. Then open http://localhost:3000. To use another port: `PORT=5000 java -cp out Main`.
 
 ## How a student uses it
 
@@ -69,30 +67,22 @@ Defaults live in each course's `settings`:
 ## Project structure
 
 ~~~
-backend/
-  server.js            HTTP server and routing
-  auth.js              sessions shared by every API
-  onboarding.js        signup/login, resume skills, pretest, recommendations
-  progress.js          sequential flow rules (modules, quizzes, final, interview)
-  progressApi.js       HTTP routes for the flow
-  curriculum.js        loads course structure
-  certificates.js      certificate rules
-  certificatesApi.js   certificate routes
-  barcode.js           certificate barcode
-  data/
-    courses.json       course catalogue
-    curriculum.json    python curriculum
-    courses/           one file per course (web, java, ml, data, uiux)
-    onboarding.json    skills list, goals, pretest question bank
-  test/                automated tests
-frontend/              HTML pages, scripts and styles
-dev-tools/             helper scripts for checking courses and testing
+java-backend/
+  Main.java               HTTP server and routing
+  AuthService.java        accounts, passwords, sessions
+  OnboardingService.java  resume skills, pretest, recommendations
+  Flow.java               course flow rules and saved answers
+  Interview.java          proctored interview and scoring
+  Certificates.java       certificates and barcode
+  Store.java, Json.java   JSON file storage
+  data/                   courses, questions and saved accounts
+frontend/                 HTML pages, scripts and styles
 ~~~
 
 ## Adding a course
 
-1. Add the course to `backend/data/courses.json` with a category (`programming`, `web`, `ai`, `data` or `design`).
-2. Create `backend/data/courses/<course-id>.json` with `settings`, `modules` (each with `lessons` and a `quiz`) and a `finalBank` of EASY, MEDIUM and HARD questions. Copy `java.json` as a template.
+1. Add the course to `java-backend/data/courses.json` with a category (`programming`, `web`, `ai`, `data` or `design`).
+2. Create `java-backend/data/courses/<course-id>.json` with `settings`, `modules` (each with `lessons` and a `quiz`) and a `finalBank` of EASY, MEDIUM and HARD questions. Copy `java.json` as a template.
 3. Restart the server.
 
 A course without a curriculum file cannot be enrolled in.
@@ -116,7 +106,7 @@ Protected endpoints need the header `Authorization: Bearer <token>`.
 
 ## Privacy and security notes
 
-- `backend/data/users.json` and `backend/data/students.json` hold accounts and login tokens. They are listed in `.gitignore`, so keep them out of Git.
+- `java-backend/data/users_java.json` and `java-backend/data/sessions_java.json` hold accounts and login tokens. They are listed in `.gitignore`, so keep them out of Git.
 - Resume files are read in the browser, and only the detected skill names are saved.
 - Interview video is not recorded or uploaded. Only answer text and the warning count go to the server.
 - Browser proctoring discourages cheating but cannot fully prevent it.
