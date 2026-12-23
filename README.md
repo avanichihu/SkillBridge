@@ -52,7 +52,7 @@ flowchart LR
 |---|---|
 | Frontend | HTML, CSS, vanilla JavaScript |
 | Backend | Java 17+ using only the JDK |
-| API | REST-style JSON endpoints under `/api` |
+| API | Gemini api key,REST-style JSON endpoints under `/api` |
 | Data | JSON files in `java-backend/data/` |
 | Resume reading | pdf.js and mammoth.js, loaded from a CDN in the browser |
 | Interview AI | Claude API if `ANTHROPIC_API_KEY` is set, otherwise a built-in fallback |
